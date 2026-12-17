@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo Platina 125h | Rastreador Oficial Dossiê Leônida</title>
+<style>
+  :root {
+    --bg: #0b0d14;
+    --panel: #141826;
+    --panel-hover: #1b2135;
+    --border: #262e47;
+    --pink: #ff2e93;
+    --cyan: #00e5ff;
+    --gold: #ffc83d;
+    --text: #f3f5fa;
+    --muted: #9aa4bf;
+    --ok: #19e68c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #1f1130 0%, var(--bg) 45%);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 16px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, rgba(255,46,147,0.16), rgba(0,229,255,0.12));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(0,229,255,0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stat-card {
+    background: rgba(11,13,20,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .stat-head strong { color: var(--text); }
+  .bar-bg { height: 8px; background: #222940; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+  .fill-pink { background: linear-gradient(90deg, var(--pink), #ff7ab8); }
+  .fill-cyan { background: linear-gradient(90deg, var(--cyan), var(--ok)); }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+    min-width: 140px;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--pink), #c81d77);
+    color: #fff;
+    border-color: var(--pink);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  input[type="search"], select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 170px;
+  }
+  .btn-reset {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .item:hover { background: var(--panel-hover); }
+  .item.done { opacity: 0.58; border-color: rgba(25,230,140,0.35); }
+  .item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--ok);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .item-body { flex: 1; }
+  .item-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tier {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .t-plat { background: rgba(0,229,255,0.18); color: var(--cyan); }
+  .t-gold { background: rgba(255,200,61,0.18); color: var(--gold); }
+  .t-silver { background: rgba(200,210,230,0.18); color: #dce3f2; }
+  .t-bronze { background: rgba(224,138,85,0.18); color: #f0a273; }
+  .t-100 { background: rgba(255,46,147,0.18); color: #ff7ab8; }
+  .item-en { color: var(--muted); font-size: 12px; font-weight: 400; }
+  .item-tip { color: #c7d0e8; font-size: 13px; margin-top: 4px; }
+  .skip-pill {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 11.5px;
+    color: var(--ok);
+    background: rgba(25,230,140,0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin: 24px 0 12px; }
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive"></head>
+<body>
+  <header>
+    <span class="badge">Dossiê Leônida • Segunda Tela Mobile</span>
+    <a style="color:#42ffe3;font-weight:bold" href="./index.html">← Voltar ao mapa</a><h1>Protocolo Platina Expressa GTA 6 (125h)</h1>
+    <p class="sub">Progresso salvo automaticamente neste aparelho. Zero troféus online, zero perdíveis permanentes.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-head"><span>Troféus / Conquistas</span><strong id="t-count">0 / 55 (0%)</strong></div>
+        <div class="bar-bg"><div class="bar-fill fill-pink" id="t-bar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head"><span>Checklist 100% (Longa Estrada)</span><strong id="c-count">0 / 35 (0%)</strong></div>
+        <div class="bar-bg"><div class="bar-fill fill-cyan" id="c-bar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-trophies" onclick="switchTab('trophies')">55 Troféus & Conquistas</button>
+    <button class="tab-btn" id="tab-checklist" onclick="switchTab('checklist')">35 Metas do 100% (O Que Pular)</button>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Buscar troféu, meta, NPC ou dica..." oninput="render()">
+    <select id="filter" onchange="render()">
+      <option value="all">Mostrar: Todos</option>
+      <option value="pending">Apenas Pendentes</option>
+      <option value="done">Apenas Concluídos</option>
+    </select>
+    <button class="btn-reset" onclick="resetProgress()">Zerar Marcações</button>
+  </div>
+
+  <div id="list-container" class="list"></div>
+
+  <footer>Guia independente Dossiê Leônida • Não afiliado à Rockstar Games • Uso otimizado ao lado do console</footer>
+
+<script>
+const TROPHIES = [
+  ["t01","Vice City tem seu preço!","Vice Got a Price!","plat","Desbloqueie todos os outros 54 troféus do modo solo."],
+  ["t02","Tem que saber a hora de sair","You Gotta Know When to Get Off","gold","História automática: conclua a missão final do Cap. 5 (The End of the Road)."],
+  ["t03","Longa estrada","A Long Road","gold","Conclua as 35 metas da aba 100% (equivale a ~60% do banco total do jogo)."],
+  ["t04","Manobras e crânios rachados","Cunning Stunts","silver","Conclua 250 acrobacias (para o 100% são 300/397). Priorize as 202 pontes de helicóptero/avião."],
+  ["t05","O atirador","The Shootist","silver","42 medalhas de ouro nos 2 estandes (Griffin + Rodgers Ranch, passe US$ 5). Use rajadas de 2 tiros agachado."],
+  ["t06","Estranhos e doidos","Strangers & Freaks","silver","8 linhas de desconhecidos. Moses/Randy/Andy/Billy NÃO contam! Faça Merle, Freddie, Alvan, Kirk, Kyle, Yago, Dodos e Pete."],
+  ["t07","Não toca no meu baralho","Don't Touch My Deck","silver","Complete 3 sets de cartas (você fará 15 de 18 para o 100%)."],
+  ["t08","Só no WAiNK","You WAiNKer!","silver","Escaneie 100 locais ambientais A PÉ (carros não contam aqui!)."],
+  ["t09","Sacou, vazou","Maximum Withdrawal","silver","Roube 5 cofres de Grandes Bancos e fuja (Cap. 4+, você fará os 8 para o 100%)."],
+  ["t10","Vivendo no Paraíso","Just Like Paradise","bronze","História automática (Cap. 1): conclua Tá nervoso? Vai pescar (Gone Fishing)."],
+  ["t11","Paraíso perdido","Paradise Lost","bronze","História automática: conclua o Capítulo 1."],
+  ["t12","Confia","Trust","bronze","História automática (Cap. 2): conclua Café da manhã pra viagem (Breakfast Run)."],
+  ["t13","T***, rabeta, droga e grana","T**s Ass Drug Money","bronze","História automática: conclua o Capítulo 2."],
+  ["t14","Fechando a conta","Break the Bank","bronze","História automática (Cap. 3): conclua Golpe do cartel (The Cartel Heist)."],
+  ["t15","Vice City, baby!","Vice City, Baby!","bronze","História automática: conclua o Capítulo 3."],
+  ["t16","Questões de família","Family Matters","bronze","História automática (Cap. 4): conclua Brincadeira de criança (Child's Play)."],
+  ["t17","DWNGRADE","DWNFALL","bronze","História automática (Cap. 4): conclua Atrações principais (Headliners)."],
+  ["t18","Extraviado","Hi-Jacked","bronze","História automática (Cap. 4): conclua Turbulência no Aeroporto de Vice City (VCIA Takedown)."],
+  ["t19","No topo do mundo","Top Of The World, Ma","bronze","História automática: conclua o Capítulo 4 (Starting From Zero)."],
+  ["t20","Empoderado","Snow Storm","bronze","História automática (Cap. 5): conclua Operação glória brutal (Operation Savage Glory)."],
+  ["t21","Pau pra toda obra","Master of None","bronze","Experimente as 9 atividades 1x (pesca, caça, golfe, tiro, sinuca, basquete, game, corrida/drone e os 4 tipos de acrobacia)."],
+  ["t22","Top Fun","Top Fun","bronze","Vença 1 corrida de drone em cada um dos 14 locais. Câmera 1ª pessoa + analógico esquerdo travado pra frente + virar só no direito."],
+  ["t23","Sempre no corre","Earn Cash, Not Kudos","bronze","Vença 20 corridas únicas diferentes."],
+  ["t24","Pega na minha cara","Baited My Tackle","bronze","Vença o Cal no desafio de pesca a oeste de Key Lento (SMS após Feng Shui)."],
+  ["t25","Meia-lua e soco","Stick Fiddler","bronze","Zere todas as fases de 1 jogo de TV/fliperama (Tenebrae Lux, Street Trash III, Time Jackers ou Bang For Your Buck)."],
+  ["t26","Rumo à reabilitação","Road to Rehabilitation","bronze","Exclusivo Lucia (Cap. 3+): conclua as 5 missões da Andy em Belville até Puff Puff Pass."],
+  ["t27","Não foi acidente de barco","This Was No Boat Accident","bronze","Conclua a missão final do Kenton (Maritime Dispute, Cap. 3+). Ligue para Brian com Jason no Cap. 2 se quiser adiantar."],
+  ["t28","Estrada solitária","The Lone Rider","bronze","Conclua as 5 missões do Billy no Thrillbilly Mudclub (Kelly County, Cap. 2+) até Hometown Heroes."],
+  ["t29","Oferta e procura","Supply & Demand","bronze","Entregue os 16 esportivos da Lista do Randy (Clonador de Chaves, Cap. 3) + 4 missões até Delivery Day."],
+  ["t30","Spin On This!","Spin On This!","bronze","Exclusivo Jason (Cap. 3+): destrua os laboratórios Kitty Litter e feche a missão final do Tyrone."],
+  ["t31","Pensamentos positivos","Positive Mental Attitude","bronze","Faça todas as 18 meditações nos 10 locais roxos do mapa (leve Jason + Lucia juntos para contar +2 por local)."],
+  ["t32","Presa fácil","Fair Game","bronze","Exclusivo Jason: cace 1 animal único para o Bret Vogel, fotografe a carcaça e ligue para ele recolher."],
+  ["t33","Só mais uma coisa","One Last Thing","bronze","Conclua 50 dos 80 desafios gerais (você fará 70 para o 100%)."],
+  ["t34","Pressão a dois","Hot Together","bronze","Perca 4 estrelas em dupla e saia da zona vermelha (use o túnel de trem ao norte de Ambrosia)."],
+  ["t35","Banho de loja","Retail Therapy","bronze","Roube 3 lojas seguidas em dupla sem perder a polícia (faça nas 3 joalherias do norte de Vice City)."],
+  ["t36","Autos achados","Whip It Good","bronze","Escaneie 100 veículos no trânsito com o app WAiNK."],
+  ["t37","Pontaria focada","Gunslinger","bronze","Abata 5 criminosos num só Foco de Combate. Use escopeta + Adrenalina nos 6 motoqueiros da Irons Building Supply (Ambrosia)."],
+  ["t38","Prenda-me se for capaz","Catch Me If You Can","bronze","Roube o avião comercial acoplado aos portões E3/E4 do aeroporto VCIA, dê ré, decole e voe 1 km."],
+  ["t39","Tanquinho invejável","Challenging Tank","bronze","Roube um tanque no sul da Mile Zero Air Station (Mariana County) e atire nos guardas."],
+  ["t40","Mão leve","Sneakthief","bronze","Use a Snap Gun na porta traseira da Richardson Jewelry, abra o cofre, apague as câmeras e desligue o alarme sem ser visto."],
+  ["t41","Jogada ensaiada clássica","A Classic Blitz Play","bronze","Roube um carro-forte e escape da zona vermelha (automático em That's Where The Money Is..., Cap. 4)."],
+  ["t42","O Estado da Curtição","The Goodtime State","bronze","Limpe 100% da névoa preta do mapa de Leonida voando de avião."],
+  ["t43","Fazendo a limpa","Pest Control","bronze","Roube 1 operação ilegal de cada uma das 9 gangues."],
+  ["t44","No início…","In The Beginning…","bronze","Compre e beba um Apple Martini no balcão do Ocean View Rooftop Bar (Ocean Beach)."],
+  ["t45","Infração capital","Capital Offense","bronze","Clone especificamente o Banshee AZUL na concessionária ao sul de Vice City (Cap. 3+) e saia estourando o vidro."],
+  ["t46","Bora pro boliche","Let's Go Bowling","bronze","Pegue os 3 itens dourados do Kingpin Bowling (Port Gellhorn): relógio, escopeta e cofre (senha 0300), e despiste a polícia."],
+  ["t47","Recorde pessoal","Personal Best","bronze","Atinja Força máxima com Jason e Lucia simultaneamente (treine sempre em dupla na academia para progresso 2x)."],
+  ["t48","Melhor fazer do que falar","Actions Speak Louder","bronze","Realize 500 ações que afetem seu Perfil Criminal (evite o nível Irredimível!)."],
+  ["t49","Azar, eu acho","Bad Luck, I Guess","bronze","Vá SOZINHO com a Lucia à Payday Loans de Little Cuba (Cap. 3+), limpe as 3 gavetas e fuja 100% A PÉ."],
+  ["t50","A verdade está lá fora","The Truth Is Out There","bronze","Vá SOZINHO após as 02h00 a noroeste do Starlet Motel, ache o carro piscando, veja o OVNI e ajude a mulher abduzida."],
+  ["t51","Strike","Ten Pin","bronze","De moto em Ocean Beach, derrube 10 pedestres no chute em menos de 60 segundos."],
+  ["t52","Lavou, tá novo","Dime on the Dollar","bronze","Lave US$ 250.000 em cédulas marcadas com receptadores (Yasmani paga mais)."],
+  ["t53","Eu mereço","Treat Yo Self","bronze","Gaste US$ 100.000 somados em lojas (armas, tunagem e tatuagens)."],
+  ["t54","Tudo reservado","Little Boxes","bronze","Compre as 8 garagens pagas no app Vice City Real Estate (US$ 160.000 totais, libera no Cap. 2)."],
+  ["t55","Tá na mão","On the Spot","bronze","Registre 10 carros baratos no app Scooter Bros (via Moses ou Pay 'n' Spray após comprar garagens)."]
+];
+
+const CHECKLIST = [
+  ["c01","História Principal (91/91)","Feche os 5 capítulos normalmente.","Obrigatório 100%"],
+  ["c02","100 Tarefas Opcionais","Ícones roxos e pretos/rosas, entregas Moses/Randy e meditações.","Ignore 150+ tarefas extras"],
+  ["c03","39 de 39 Operações de Gangue","Colete todos os itens dourados (key valuables) de cada local.","Obrigatório 39/39"],
+  ["c04","22 de 22 Golpes a Bancos","Em pequenos: gaveta + cofre. Nos 8 grandes: gaveta + cofre + caixa-forte.","Obrigatório 22/22"],
+  ["c05","7 de 7 Lojas Payday Loans","Balcão + cofre da sala dos fundos após Credit Check (Cap. 3).","Obrigatório 7/7"],
+  ["c06","34 de 35 Quebra e Pega (Smash 'N' Grabs)","Penhores e Joalherias — sempre limpe o cofre dos fundos.","Pode pular 1 loja"],
+  ["c07","50 de 91 Assaltos Rápidos (Stick Ups)","Conveniências, bebidas e fast-foods.","Pule 41 lojas!"],
+  ["c08","8 de 8 Grandes Cofres (Vaults Hit)","Siga carro-forte (dica US$ 10k Yasmani) em dupla; rende até US$ 205k cada.","Obrigatório 8/8"],
+  ["c09","US$ 100.000 em Narcóticos Receptados","Vem automático nas 39 Operações de Gangue + Flamingos.","Automático"],
+  ["c10","US$ 100.000 em Joias Receptadas","Vem automático limpando as Joalherias.","Automático"],
+  ["c11","US$ 250.000 em Cédulas Marcadas Lavadas","2 Grandes Bancos já batem a meta.","Automático"],
+  ["c12","US$ 200.000 em Veículos Receptados","A Lista de 16 carros do Randy paga US$ 35k+ por carro intacto.","Automático com Randy"],
+  ["c13","5 de 7 Conjuntos de Tesouro do Kenton","Mergulho com detector de metais.","Pule 2 sets (mas faça a missão final dele)"],
+  ["c14","15 de 18 Conjuntos de Cartas","Foque nos sets com duplicatas fáceis.","Ignore 3 sets inteiros (~100 cartas)!"],
+  ["c15","100 de 108 Locais Ambientais WAiNK","Escaneie a pé: marcos, esculturas, curiosidades, outdoors e tags.","Pode pular 8 locais"],
+  ["c16","33 de 33 Descobertas Subaquáticas","Naufrágios, aviões, submarinos e estruturas BURG.","Obrigatório 33/33"],
+  ["c17","30 de 34 Revistas, Livros e HQs","Soma 27 revistas únicas + 7 Book Swaps.","Pode ignorar 4!"],
+  ["c18","15 de 18 Meditações (faça 18 p/ troféu!)","Vá em dupla (Jason + Lucia = +2 por local) nos 10 pontos abertos.","Faça 18/18 p/ troféu Pensamentos Positivos"],
+  ["c19","100 de 125 Flamingos de Cocaína","Atire apenas nos flamingos de BICO PRETO E BRANCO.","Ignore 25 flamingos!"],
+  ["c20","2 de 2 Playlists Únicas","Escaneie os 2 pôsteres musicais.","Obrigatório 2/2"],
+  ["c21","70 de 79 Estilos Descobertos","Revistas escaneadas no WAiNK + 34 Relógios de Luxo em gangues.","Ignore 9 estilos!"],
+  ["c22","30 de 40 Corridas Únicas Vencidas","Filtro Mapa > Atividades > Corridas.","Ignore as 10 mais longas!"],
+  ["c23","10 de 13 Ouros em Desafios de Corrida","Escolha as 10 provas mais simples.","Pule os 3 desafios mais difíceis!"],
+  ["c24","42 de 42 Ouros nos Estandes de Tiro","Griffin (18) + Rodgers Ranch (24). Passe de US$ 5 no balcão.","Obrigatório 42/42"],
+  ["c25","4 de 4 Vídeo Games Jogados","Para 100% basta abrir e sair dos 4; zere 1 deles para o troféu Meia-lua e soco.","Rápido (5 min p/ 100%)"],
+  ["c26","5 de 7 Oponentes de Sinuca Vencidos","Rivais fixos em bares e cafés.","Ignore 2 oponentes!"],
+  ["c27","2 de 3 Campos de Minigolfe Jogados","King Gator, Frontier ou Dino Golf (golfe grande não conta).","Pule 1 campo!"],
+  ["c28","90 de 100 Cestas de Basquete","1 arremesso certeiro em 90 quadras diferentes.","Ignore 10 quadras!"],
+  ["c29","42 de 42 Corridas de Drone (Top Fun)","14 locais x 3 provas. Só precisa bater o tempo nas 2 primeiras de cada local!","Na 3ª prova basta terminar!"],
+  ["c30","300 de 397 Acrobacias (Stunts)","Priorize os 202 Voos sob Pontes de helicóptero/avião.","Ignore 97 acrobacias!"],
+  ["c31","70 de 80 Desafios Gerais","8 categorias de 10. Deixe por último.","Ignore os 10 mais chatos!"],
+  ["c32","15 de 15 Decks de Caça do Bret Vogel","Exclusivo Jason (rifle Killtelligence SM-69 no ponto vital).","Obrigatório 15/15"],
+  ["c33","200 de 277 Veículos Modelo-Base Escaneados","Escaneie o trânsito no WAiNK (carros Standout únicos não contam aqui).","Ignore 77 modelos!"],
+  ["c34","50 de 66 Armas Padrão Encontradas","Compre o estoque de uma Ammu-Nation (Expanded) com dinheiro dos bancos.","Ignore 16 armas!"],
+  ["c35","100 de 255 Animais Estudados","Apenas olhe com binóculo (R1/RB). Cães, gatos e peixes contam!","Ignore 155 animais (61%)!"]
+];
+
+let currentTab = 'trophies';
+const STORAGE_KEY = 'dossie_leonida_platina_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateBars();
+}
+
+function updateBars() {
+  const tDone = TROPHIES.filter(x => state[x[0]]).length;
+  const cDone = CHECKLIST.filter(x => state[x[0]]).length;
+  const tPct = Math.round((tDone / TROPHIES.length) * 100);
+  const cPct = Math.round((cDone / CHECKLIST.length) * 100);
+  document.getElementById('t-count').textContent = `${tDone} / ${TROPHIES.length} (${tPct}%)`;
+  document.getElementById('c-count').textContent = `${cDone} / ${CHECKLIST.length} (${cPct}%)`;
+  document.getElementById('t-bar').style.width = `${tPct}%`;
+  document.getElementById('c-bar').style.width = `${cPct}%`;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tab-trophies').classList.toggle('active', tab === 'trophies');
+  document.getElementById('tab-checklist').classList.toggle('active', tab === 'checklist');
+  render();
+}
+
+function toggleItem(id) {
+  state[id] = !state[id];
+  save();
+  render();
+}
+
+function resetProgress() {
+  if (confirm('Deseja desmarcar todo o progresso salvo neste dispositivo?')) {
+    state = {};
+    save();
+    render();
+  }
+}
+
+function tierBadge(t) {
+  const map = { plat: ['Platina','t-plat'], gold: ['Ouro','t-gold'], silver: ['Prata','t-silver'], bronze: ['Bronze','t-bronze'] };
+  const [label, cls] = map[t];
+  return `<span class="tier ${cls}">${label}</span>`;
+}
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const f = document.getElementById('filter').value;
+  const box = document.getElementById('list-container');
+  const data = currentTab === 'trophies' ? TROPHIES : CHECKLIST;
+
+  let html = '';
+  for (const row of data) {
+    const id = row[0];
+    const done = !!state[id];
+    if (f === 'pending' && done) continue;
+    if (f === 'done' && !done) continue;
+    const textBlob = row.join(' ').toLowerCase();
+    if (q && !textBlob.includes(q)) continue;
+
+    if (currentTab === 'trophies') {
+      const [, pt, en, tier, tip] = row;
+      html += `
+        <div class="item ${done ? 'done' : ''}" onclick="toggleItem('${id}')">
+          <input type="checkbox" ${done ? 'checked' : ''} onclick="event.stopPropagation(); toggleItem('${id}')">
+          <div class="item-body">
+            <div class="item-title">${tierBadge(tier)} <span>${pt}</span> <span class="item-en">(${en})</span></div>
+            <div class="item-tip">${tip}</div>
+          </div>
+        </div>`;
+    } else {
+      const [, title, tip, skip] = row;
+      html += `
+        <div class="item ${done ? 'done' : ''}" onclick="toggleItem('${id}')">
+          <input type="checkbox" ${done ? 'checked' : ''} onclick="event.stopPropagation(); toggleItem('${id}')">
+          <div class="item-body">
+            <div class="item-title"><span class="tier t-100">Meta 100%</span> <span>${title}</span></div>
+            <div class="item-tip">${tip}</div>
+            <span class="skip-pill">⚡ Economia: ${skip}</span>
+          </div>
+        </div>`;
+    }
+  }
+  box.innerHTML = html || '<p style="color:var(--muted);padding:16px;text-align:center;">Nenhum item encontrado para este filtro.</p>';
+  updateBars();
+}
+
+render();
+</script>
+</body>
+</html>
