@@ -17,11 +17,11 @@ article input[type=checkbox]:checked::after{transform:translateY(-1px) rotate(45
 article input:focus-visible{outline:3px solid #ff72b7;outline-offset:4px}
 article p,article a{margin-left:41px}article.done{background:linear-gradient(100deg,#112924,#101b22)}article.done strong{color:#94efd8}
 @media(forced-colors:active){article input[type=checkbox]{appearance:auto}article input::after{display:none}}
-</style><title>Guia da platina • Dossiê Leônida</title><body><main><header class="row spread"><b class=logo><span>Dossiê</span> Leônida</b><a href="index.html">Mapa interativo ↗</a></header><h1>Guia da platina</h1><p class=muted>GTA 6 · Marque o que já concluiu e abra os locais no mapa.</p>
+</style><title>Guia da platina • Dossiê Leônida</title><body><main><header class="row spread"><b class=logo><span>Dossiê</span> Leônida</b><a href="index.html">Mapa interativo ↗</a></header><h1>Guia da platina</h1><p class=muted>Para platinar, conquiste os outros 54 troféus. As 35 metas de 100% fazem parte de <a href="#t03" onclick="tab('t');opened.add('t2');render()">Longa estrada</a>. O progresso das duas listas é marcado separadamente.</p>
 <nav><button id=c onclick="tab('c')"></button><button id=t onclick="tab('t')"></button></nav>
 <div class=row><input type=search id=query placeholder="Buscar no guia" oninput="render()"><select id=filter onchange="render()"><option value="">Todos</option><option value=p>Pendentes</option><option value=d>Concluídos</option></select></div>
 <p id=next aria-live=polite></p><button id=undo hidden onclick="restore()">Desfazer marcação em lote</button><section id=list></section>
-<footer class="row spread">Progresso salvo neste navegador.<button onclick="resetAll()">Zerar progresso</button></footer></main><script>const TROPHIES = [
+<footer class="row spread">Progresso salvo neste navegador.<button onclick="resetAll()">Zerar progresso</button></footer><p class=muted>Fontes · <a href="https://www.powerpyx.com/gta-6-100-completion-checklist-guide">Checklist PowerPyx</a> · <a href="https://gta6map.io/pt">GTA6Map</a></p></main><script>const TROPHIES = [
   ["t01","Vice City tem seu preço!","Vice Got a Price!","plat","Desbloqueie todos os outros 54 troféus do modo solo."],
   ["t02","Tem que saber a hora de sair","You Gotta Know When to Get Off","gold","História automática: conclua a missão final do Cap. 5 (The End of the Road)."],
   ["t03","Longa estrada","A Long Road","gold","Conclua as 35 metas da aba 100% (equivale a ~60% do banco total do jogo)."],
@@ -99,12 +99,12 @@ const CHECKLIST = [
   ["c17","30 de 34 Revistas, Livros e HQs","Soma 27 revistas únicas + 7 Book Swaps."],
   ["c18","15 de 18 Meditações (faça 18 p/ troféu!)","Vá em dupla (Jason + Lucia = +2 por local) nos 10 pontos abertos."],
   ["c19","100 de 125 Flamingos de Cocaína","Atire apenas nos flamingos de BICO PRETO E BRANCO."],
-  ["c20","2 de 2 Playlists Únicas","Escaneie os 2 pôsteres musicais."],
+  ["c20","2 de 2 Playlists Únicas","Escaneie os cartazes das duas playlists. Há sete referências no mapa."],
   ["c21","70 de 79 Estilos Descobertos","Revistas escaneadas no WAiNK + 34 Relógios de Luxo em gangues."],
   ["c22","30 de 40 Corridas Únicas Vencidas","Filtro Mapa > Atividades > Corridas."],
   ["c23","10 de 13 Ouros em Desafios de Corrida","Escolha as 10 provas mais simples."],
   ["c24","42 de 42 Ouros nos Estandes de Tiro","Griffin (18) + Rodgers Ranch (24). Passe de US$ 5 no balcão."],
-  ["c25","4 de 4 Vídeo Games Jogados","Para 100% basta abrir e sair dos 4; zere 1 deles para o troféu Meia-lua e soco."],
+  ["c25","4 de 4 Vídeo Games Jogados","Jogue três títulos na TV de casa e Bang For Your Buck no fliperama. Para 100% basta abrir e sair dos quatro; zere 1 deles para o troféu Meia-lua e soco."],
   ["c26","5 de 7 Oponentes de Sinuca Vencidos","Rivais fixos em bares e cafés."],
   ["c27","2 de 3 Campos de Minigolfe Jogados","King Gator, Frontier ou Dino Golf (golfe grande não conta)."],
   ["c28","90 de 100 Cestas de Basquete","1 arremesso certeiro em 90 quadras diferentes."],
@@ -120,6 +120,8 @@ const CHECKLIST = [
 const $=id=>document.getElementById(id),store='dossie_leonida_platina_v1';
 let state=JSON.parse(localStorage.getItem(store)||'{}'),before=null,view=location.hash.startsWith('#t')?'t':'c';
 const routes={t05:'shooting',t09:'big_banks',t22:'drones',t24:'p13',t31:'meditations',t32:'p12',t34:'p09',t37:'p08',t38:'p02',t39:'p06',t40:'p07',t44:'p10',t45:'p01',t46:'p04',t49:'p03',t50:'p05',t51:'p10',t52:'fences',t54:'garages',c05:'p03',c08:'big_banks',c09:'fences',c10:'fences',c11:'fences',c12:'fences',c18:'meditations',c24:'shooting',c29:'drones',c32:'p12',c34:'arsenal'};
+Object.assign(routes,{"c03":"locc03","t43":"locc03","c04":"locc04","c05":"locc05","c06":"locc06","t35":"locc06","c07":"locc07","c13":"locc13","c14":"locc14","t07":"locc14","c15":"locc15","t08":"locc15","c16":"locc16","c17":"locc17","c19":"locc19","c20":"locc20","c21":"locc21","c22":"locc22","t23":"locc22","c23":"locc23","c25":"locc25","t25":"locc25","c26":"locc26","c27":"locc27","c28":"locc28","c30":"locc30","t04":"locc30","c34":"locc34","c35":"locc35","t28":"loct28","t29":"loct29","t30":"loct30","t47":"loct47","t53":"loct53","t55":"loct55","t06":"loct06","c02":"locc02","t42":"loct42","t18":"loct18","t27":"p13"});
+const notes={"c01":"Siga as missões principais em ordem.","c02":"Escolha as tarefas opcionais disponíveis no capítulo.","c31":"Consulte os desafios no menu de progresso.","c33":"Escaneie os modelos no trânsito. Os veículos circulam.","t01":"Conquiste os outros 54 troféus.","t03":"Complete as 35 metas de 100%.","t21":"Consulte os locais de cada atividade em Metas de 100%.","t33":"Confira o progresso nos desafios gerais.","t36":"Escaneie os veículos em circulação.","t42":"Explore toda a área do mapa.","t48":"Progresso acumulado em várias regiões.","t02":"Vinculado à campanha. Siga o marcador da missão ativa.","t10":"Vinculado à campanha. Siga o marcador da missão ativa.","t11":"Vinculado à campanha. Siga o marcador da missão ativa.","t12":"Vinculado à campanha. Siga o marcador da missão ativa.","t13":"Vinculado à campanha. Siga o marcador da missão ativa.","t14":"Vinculado à campanha. Siga o marcador da missão ativa.","t15":"Vinculado à campanha. Siga o marcador da missão ativa.","t16":"Vinculado à campanha. Siga o marcador da missão ativa.","t17":"Vinculado à campanha. Siga o marcador da missão ativa.","t18":"Vinculado à campanha. Siga o marcador da missão ativa.","t19":"Vinculado à campanha. Siga o marcador da missão ativa.","t20":"Vinculado à campanha. Siga o marcador da missão ativa.","t41":"Vinculado à campanha. Siga o marcador da missão ativa."};
 const groups={
 t:[['Bronze','#eda476',[10,11,12,13,14,15,16,17,18,19,20,44,38,39,24,51,46,50,32,36,21,25,37,34,35,41,55,28,26,27,29,30,40,45,49,53,52,54,22,23,42,43,33,47,48,31]],['Prata','#d2ddec',[7,8,6,9,4,5]],['Ouro','#ffd06e',[2,3]],['Platina','#5ae6e1',[1]]],
 c:[['Primeiros passos','#72e2bf',[20,27,25,26]],['Ganhe ritmo','#81c4fb',[18,17,28,13,34,33,35,21]],['Avance na campanha','#d9afff',[2,5,1,7,9,10,12,11,8,4,3]],['Explore o mapa','#fac17c',[6,15,19,16,14,32,22]],['Desafios finais','#ff8fbd',[23,31,29,24,30]]]};
