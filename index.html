@@ -1,4 +1,29 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow,noarchive"><style>
+@media(prefers-reduced-motion:no-preference){
+details::details-content{display:block;overflow:hidden;height:0;opacity:0;transition:height .27s cubic-bezier(.22,.7,.3,1),opacity .22s,content-visibility .27s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+details{interpolate-size:allow-keywords}
+}
+</style><style>
+#switch,.sub{display:flex;gap:6px}
+#switch button,.sub button{flex:1;min-width:0;padding:10px 2px;line-height:1.12;font-weight:800;border:1px solid #303948;background:#101721;color:#b9c4d4}
+#switch button{font-size:15px;letter-spacing:-.5px}
+#switch #dl[aria-pressed=true]{background:#30172c;border-color:#fa63aa;color:white}
+#dl{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase}#dl span{background:linear-gradient(95deg,#ff3699,#ffab60);background-clip:text;color:transparent}
+#switch #gp[aria-pressed=true],.sub button[aria-pressed=true]{background:#12302e;border-color:#5dddc1;color:#8cfade}
+.sub{margin:8px 0 12px}
+#groups .tier{background:#101721;border:1px solid #293545;border-radius:13px;padding:0;margin-bottom:10px}
+.tier summary{display:flex;align-items:center;gap:7px;cursor:pointer;padding:16px 11px;color:var(--c);font:bold 14px system-ui;text-transform:none;letter-spacing:0}
+.tier summary::before{content:'▶';font-size:11px;transition:transform .23s}
+.tier[open] summary::before{transform:rotate(90deg)}
+.tier summary small{margin-left:auto;color:#adbed0}
+.task{border-top:1px solid #253040;padding:11px 13px;display:grid;gap:6px}
+.task a{color:#e6edf8;font:600 13px/1.4 system-ui;text-decoration:none}
+.task button{text-align:left;font-size:12px;padding:8px;color:var(--c)}
+.task small,#hint{color:#a6b5c9;font:12px/1.45 system-ui}
+#hint{margin:12px 2px}
+#menu header{min-height:0;overflow:auto;flex-shrink:0;max-height:55dvh}
+</style><style>
 *{box-sizing:border-box}body{margin:0;background:#090e15;color:#f3f5fa;font:14px/1.5 system-ui,sans-serif;color-scheme:dark;--mint:#5ae6c5;--border:#252c37}button,input,select,a{font:inherit;color:inherit}button,a,select,summary,input[type=checkbox]{cursor:pointer}a{text-decoration:none;color:var(--mint);font-weight:650}button,input,select{border-radius:9px;border:1px solid var(--border);padding:9px 11px;background:#0c111a;min-width:0}button:hover,button.on,button[aria-pressed=true]{background:#24303b;color:white}button.on{box-shadow:inset 0 0 0 1px #5ae6c580}input[type=checkbox]{accent-color:var(--mint);width:21px;height:21px;flex:none}small,.muted{color:#9daabc;font-size:12px}summary{font-weight:700;padding:14px 0}h1,h2,h3,p{margin:0}b.logo{font:900 19px/1.1 Impact,'Arial Narrow',sans-serif;letter-spacing:.6px;text-transform:uppercase}b.logo span{background:linear-gradient(95deg,#ff3699,#ffab60);background-clip:text;color:transparent}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0}.spread{justify-content:space-between}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint)}[hidden]{display:none!important}
 .map-stage {
     position: relative;
@@ -153,15 +178,15 @@
   }
 
   /* Map Floating HUD Controls */
-  body{--map-ocean:#2f90b0;--green:#59eda9;--cyan:#5ae6c5;display:flex;height:100dvh;overflow:hidden}aside{width:min(342px,92vw);flex:none;display:flex;flex-direction:column;background:#0c1119;border-right:1px solid var(--border);z-index:50}header{padding:15px;display:grid;gap:10px;border-bottom:1px solid var(--border)}header .row button{flex:1;font-size:13px;padding:8px 3px}header .row button.close{flex:none;width:32px;font-size:20px;padding:0;border:none}header input{width:100%;padding:12px}.body{display:flex;min-height:0;flex:1}nav{width:46px;flex:none;border-right:1px solid var(--border);padding:9px 4px;overflow:auto}nav button{display:block;width:100%;font-size:19px;border:none;padding:8px 0;color:#bbc3d1}#scroll{overflow:auto;flex:1;scrollbar-width:thin;padding:5px 12px 35px;scrollbar-color:#333e50 transparent}summary{font-size:12px;color:#b7c1cf;text-transform:uppercase;letter-spacing:.6px}details{margin-bottom:7px}details>button,#results button{width:100%;text-align:left;border:0;padding:9px 4px;color:#c7d1df}details>button:not([aria-pressed=true]){opacity:.5}details>button[aria-pressed=true]{background:none}details>button:hover{background:#212b37!important}details span{flex:1}details i{font-style:normal;font-size:17px;width:24px;text-align:center}details small{font-variant-numeric:tabular-nums}.eye{float:right;padding:0 4px;border:0;color:var(--mint)}select{width:100%;margin:4px 0}.map-stage{flex:1;min-width:0}#hd-tiles-layer{width:100%;height:100%;overflow:hidden;z-index:1}.hd-tile{transition:none}.map-pin{padding:0;transition:none}.zoom-controls{position:absolute;bottom:22px;right:14px;display:grid;gap:5px;z-index:39}.zoom-controls button,#openMenu{font-size:20px;width:42px;height:42px;padding:0;box-shadow:0 2px 6px #0004}#openMenu{position:fixed;top:14px;left:12px;z-index:46}#card{position:absolute;bottom:18px;left:14px;max-height:45%;overflow:auto;width:min(340px,calc(100% - 84px));padding:15px;background:#0c1119f7;border-radius:14px;box-shadow:0 8px 24px #0005;z-index:40;cursor:auto;touch-action:pan-y;user-select:text}#card h3{margin:6px 0}#card p{color:#ffd390;font-size:13px}ol{padding-left:19px}#card button{padding:7px 10px}#card li{margin-bottom:4px}#card a{display:block;margin-top:9px}#results{margin-top:12px}#results button{border-bottom:1px solid var(--border)}#results small{display:block}#coord-hud{display:block;padding:10px 0}#back{color:#ffaecc}#results button:focus{background:#24303b}@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;box-shadow:6px 0 25px #0005}#card{font-size:13px;max-height:41%}header{padding:12px}#card .row{flex-wrap:wrap}}@media(max-height:520px){aside{overflow:auto}.body{min-height:300px}}
+  body{--map-ocean:#2f90b0;--green:#59eda9;--cyan:#5ae6c5;display:flex;height:100dvh;overflow:hidden}aside{width:min(342px,92vw);flex:none;display:flex;flex-direction:column;background:#0c1119;border-right:1px solid var(--border);z-index:50}header{padding:15px;display:grid;gap:10px;border-bottom:1px solid var(--border)}header .row button{flex:1;font-size:13px;padding:8px 3px}header .row button.close{flex:none;width:32px;font-size:20px;padding:0;border:none}header input{width:100%;padding:12px}.body{display:flex;min-height:0;flex:1}nav{width:46px;flex:none;border-right:1px solid var(--border);padding:9px 4px;overflow:auto}nav button{display:block;width:100%;font-size:19px;border:none;padding:8px 0;color:#bbc3d1}#scroll{overflow:auto;flex:1;scrollbar-width:thin;padding:5px 12px 35px;scrollbar-color:#333e50 transparent}summary{font-size:12px;color:#b7c1cf;text-transform:uppercase;letter-spacing:.6px}details{margin-bottom:7px}details>button,#results button{width:100%;text-align:left;border:0;padding:9px 4px;color:#c7d1df}details>button[aria-pressed=false]{opacity:.5}details>button[aria-pressed=true]{background:none}details>button:hover{background:#212b37!important}details span{flex:1}details i{font-style:normal;font-size:17px;width:24px;text-align:center}details small{font-variant-numeric:tabular-nums}.eye{float:right;padding:0 4px;border:0;color:var(--mint)}select{width:100%;margin:4px 0}.map-stage{flex:1;min-width:0}#hd-tiles-layer{width:100%;height:100%;overflow:hidden;z-index:1}.hd-tile{transition:none}.map-pin{padding:0;transition:none}.zoom-controls{position:absolute;bottom:22px;right:14px;display:grid;gap:5px;z-index:39}.zoom-controls button,#openMenu{font-size:20px;width:42px;height:42px;padding:0;box-shadow:0 2px 6px #0004}#openMenu{position:fixed;top:14px;left:12px;z-index:46}#card{position:absolute;bottom:18px;left:14px;max-height:45%;overflow:auto;width:min(340px,calc(100% - 84px));padding:15px;background:#0c1119f7;border-radius:14px;box-shadow:0 8px 24px #0005;z-index:40;cursor:auto;touch-action:pan-y;user-select:text}#card h3{margin:6px 0}#card p{color:#ffd390;font-size:13px}ol{padding-left:19px}#card button{padding:7px 10px}#card li{margin-bottom:4px}#card a{display:block;margin-top:9px}#results{margin-top:12px}#results button{border-bottom:1px solid var(--border)}#results small{display:block}#coord-hud{display:block;padding:10px 0}#back{color:#ffaecc}#results button:focus{background:#24303b}@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;box-shadow:6px 0 25px #0005}#card{font-size:13px;max-height:41%}header{padding:12px}#card .row{flex-wrap:wrap}}@media(max-height:520px){aside{overflow:auto}.body{min-height:300px}}
 
 #scroll{padding:5px 17px 24px}#visibility,.eye{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--mint)}#visibility{background:#102623;border:1px solid #27504a;font-weight:650;min-height:43px}#visibility:hover{background:#173b34}.eye{width:36px;height:36px;margin:-9px -6px 0 0}.eye.off{color:#929eb0}details>button.row{padding:11px 6px}details>button[aria-pressed=true] small{color:#bfd3df}details>button[aria-pressed=false]{opacity:.6}details{border-bottom:1px solid var(--border);padding-bottom:7px}summary{letter-spacing:1px}svg{flex:none;pointer-events:none}#results{margin-top:7px}#results button{padding:12px 5px}
 </style><title>Mapa interativo • Dossiê Leônida</title><body>
-<aside id=menu><header><div class="row spread"><div><b class=logo><span>Dossiê</span> Leônida</b><br><small>MAPA INTERATIVO • GTA 6</small></div><button class=close aria-label="Fechar menu" onclick="panel(false)">×</button></div>
-<div class="row spread"><a id=back href="platina.html">‹ Guia da platina</a></div>
+<aside id=menu><header><div class="row spread"><small>MAPA INTERATIVO • GTA 6</small><button class=close aria-label="Fechar menu" onclick="panel(false)">×</button></div>
+<nav id=switch><button id=dl onclick="mode(false)">Dossiê <span>Leônida</span></button><button id=gp onclick="mode(true)">🏆 Guia da Platina</button></nav><div class="row spread"><a id=back href="platina.html">Abrir checklist completo ↗</a></div>
 <input type=search id=q placeholder="Buscar locais ou categorias" oninput="searchMap()">
 <button id="visibility" onclick="allMap()"></button></header>
-<div class=body><div id=scroll><div id=groups></div>
+<div class=body><div id=scroll><div id=guideNav hidden><div class=sub><button id=goals onclick="sectionMode('c')">Metas de 100%</button><button id=cups onclick="sectionMode('t')">Troféus</button></div><p id=hint></p></div><div id=groups></div>
 <div id=results hidden></div></div></div></aside>
 <button id=openMenu hidden aria-label="Abrir menu" onclick="panel(true)">☰</button>
 <div class=map-stage id=map-stage><div class=zoom-controls><button title=Aproximar onclick="zoomBy(1.45)">+</button><button title=Afastar onclick="zoomBy(0.69)">−</button><button title="Visão geral" onclick="fitFullMap()">⟲</button></div><article hidden class=map-hud-left id=card></article><div class="map-world" id="map-world">
@@ -605,7 +630,7 @@ function buildAllActivePins() {
         alert: em.alert,
         steps: [
           `Vá até a coordenada exata X ${it.x}, Y ${it.y} no mapa real.`,
-          `Conclua o objetivo local (${em.label}) e marque como coletado para salvar no seu celular.`
+          `Conclua o objetivo local (${em.label}) e acompanhe o progresso no guia.`
         ],
         mod: em.mod
       });
@@ -616,12 +641,154 @@ function buildAllActivePins() {
 
 const $=id=>document.getElementById(id),mobile=()=>matchMedia('(max-width:760px)').matches;
 const cats={platina:['★','Rota da platina','#ff5c99'],meditations:['◉','Meditações','#d487fb'],garages:['⌂','Garagens e abrigos','#7fe3ad'],garagem:['◆','Carros secretos','#30cabe'],arsenal:['✚','Arsenal e cargas','#f6bc54'],easter:['✦','Easter eggs','#ca97fb'],big_banks:['▥','Grandes bancos','#7eb9ff'],fences:['▣','Receptadores','#55cea4'],shooting:['◎','Estandes de tiro','#ff917d'],drones:['✜','Drones','#84bfff']};
-const sets=[['Rota e atividades','➤','platina','meditations'],['Veículos','▰','garages','garagem'],['Exploração','✦','arsenal','easter'],['Assaltos','▥','big_banks','fences'],['Desafios','◎','shooting','drones']];
+const sets=[['Garagem secreta','','garagem'],['Arsenal e cargas','','arsenal'],['Easter eggs','','easter']];
 activeExtras=new Set(Object.keys(EXTRA_LAYERS));
 const pool=buildAllActivePins(),keys=Object.keys(cats),params=new URLSearchParams(location.search),target=params.get('pin'),layer=params.get('grupo'),src=params.get('origem');
 let enabled=new Set(keys.filter(k=>!EXTRA_LAYERS[k])),focusOnly='';
 selectedId='';
 if(/^[tc]\d\d$/.test(src))$('back').href='platina.html#'+src;
+const TROPHIES = [
+  ["t01","Vice City tem seu preço!","Vice Got a Price!","plat","Desbloqueie todos os outros 54 troféus do modo solo."],
+  ["t02","Tem que saber a hora de sair","You Gotta Know When to Get Off","gold","História automática: conclua a missão final do Cap. 5 (The End of the Road)."],
+  ["t03","Longa estrada","A Long Road","gold","Conclua as 35 metas da aba 100% (equivale a ~60% do banco total do jogo)."],
+  ["t04","Manobras e crânios rachados","Cunning Stunts","silver","Conclua 250 acrobacias (para o 100% são 300/397). Priorize as 202 pontes de helicóptero/avião."],
+  ["t05","O atirador","The Shootist","silver","42 medalhas de ouro nos 2 estandes (Griffin + Rodgers Ranch, passe US$ 5). Use rajadas de 2 tiros agachado."],
+  ["t06","Estranhos e doidos","Strangers & Freaks","silver","8 linhas de desconhecidos. Moses/Randy/Andy/Billy NÃO contam! Faça Merle, Freddie, Alvan, Kirk, Kyle, Yago, Dodos e Pete."],
+  ["t07","Não toca no meu baralho","Don't Touch My Deck","silver","Complete 3 sets de cartas (você fará 15 de 18 para o 100%)."],
+  ["t08","Só no WAiNK","You WAiNKer!","silver","Escaneie 100 locais ambientais A PÉ (carros não contam aqui!)."],
+  ["t09","Sacou, vazou","Maximum Withdrawal","silver","Roube 5 cofres de Grandes Bancos e fuja (Cap. 4+, você fará os 8 para o 100%)."],
+  ["t10","Vivendo no Paraíso","Just Like Paradise","bronze","História automática (Cap. 1): conclua Tá nervoso? Vai pescar (Gone Fishing)."],
+  ["t11","Paraíso perdido","Paradise Lost","bronze","História automática: conclua o Capítulo 1."],
+  ["t12","Confia","Trust","bronze","História automática (Cap. 2): conclua Café da manhã pra viagem (Breakfast Run)."],
+  ["t13","T***, rabeta, droga e grana","T**s Ass Drug Money","bronze","História automática: conclua o Capítulo 2."],
+  ["t14","Fechando a conta","Break the Bank","bronze","História automática (Cap. 3): conclua Golpe do cartel (The Cartel Heist)."],
+  ["t15","Vice City, baby!","Vice City, Baby!","bronze","História automática: conclua o Capítulo 3."],
+  ["t16","Questões de família","Family Matters","bronze","História automática (Cap. 4): conclua Brincadeira de criança (Child's Play)."],
+  ["t17","DWNGRADE","DWNFALL","bronze","História automática (Cap. 4): conclua Atrações principais (Headliners)."],
+  ["t18","Extraviado","Hi-Jacked","bronze","História automática (Cap. 4): conclua Turbulência no Aeroporto de Vice City (VCIA Takedown)."],
+  ["t19","No topo do mundo","Top Of The World, Ma","bronze","História automática: conclua o Capítulo 4 (Starting From Zero)."],
+  ["t20","Empoderado","Snow Storm","bronze","História automática (Cap. 5): conclua Operação glória brutal (Operation Savage Glory)."],
+  ["t21","Pau pra toda obra","Master of None","bronze","Experimente as 9 atividades 1x (pesca, caça, golfe, tiro, sinuca, basquete, game, corrida/drone e os 4 tipos de acrobacia)."],
+  ["t22","Top Fun","Top Fun","bronze","Vença 1 corrida de drone em cada um dos 14 locais. Câmera 1ª pessoa + analógico esquerdo travado pra frente + virar só no direito."],
+  ["t23","Sempre no corre","Earn Cash, Not Kudos","bronze","Vença 20 corridas únicas diferentes."],
+  ["t24","Pega na minha cara","Baited My Tackle","bronze","Vença o Cal no desafio de pesca a oeste de Key Lento (SMS após Feng Shui)."],
+  ["t25","Meia-lua e soco","Stick Fiddler","bronze","Zere todas as fases de 1 jogo de TV/fliperama (Tenebrae Lux, Street Trash III, Time Jackers ou Bang For Your Buck)."],
+  ["t26","Rumo à reabilitação","Road to Rehabilitation","bronze","Exclusivo Lucia (Cap. 3+): conclua as 5 missões da Andy em Belville até Puff Puff Pass."],
+  ["t27","Não foi acidente de barco","This Was No Boat Accident","bronze","Conclua a missão final do Kenton (Maritime Dispute, Cap. 3+). Ligue para Brian com Jason no Cap. 2 se quiser adiantar."],
+  ["t28","Estrada solitária","The Lone Rider","bronze","Conclua as 5 missões do Billy no Thrillbilly Mudclub (Kelly County, Cap. 2+) até Hometown Heroes."],
+  ["t29","Oferta e procura","Supply & Demand","bronze","Entregue os 16 esportivos da Lista do Randy (Clonador de Chaves, Cap. 3) + 4 missões até Delivery Day."],
+  ["t30","Spin On This!","Spin On This!","bronze","Exclusivo Jason (Cap. 3+): destrua os laboratórios Kitty Litter e feche a missão final do Tyrone."],
+  ["t31","Pensamentos positivos","Positive Mental Attitude","bronze","Faça todas as 18 meditações nos 10 locais roxos do mapa (leve Jason + Lucia juntos para contar +2 por local)."],
+  ["t32","Presa fácil","Fair Game","bronze","Exclusivo Jason: cace 1 animal único para o Bret Vogel, fotografe a carcaça e ligue para ele recolher."],
+  ["t33","Só mais uma coisa","One Last Thing","bronze","Conclua 50 dos 80 desafios gerais (você fará 70 para o 100%)."],
+  ["t34","Pressão a dois","Hot Together","bronze","Perca 4 estrelas em dupla e saia da zona vermelha (use o túnel de trem ao norte de Ambrosia)."],
+  ["t35","Banho de loja","Retail Therapy","bronze","Roube 3 lojas seguidas em dupla sem perder a polícia (faça nas 3 joalherias do norte de Vice City)."],
+  ["t36","Autos achados","Whip It Good","bronze","Escaneie 100 veículos no trânsito com o app WAiNK."],
+  ["t37","Pontaria focada","Gunslinger","bronze","Abata 5 criminosos num só Foco de Combate. Use escopeta + Adrenalina nos 6 motoqueiros da Irons Building Supply (Ambrosia)."],
+  ["t38","Prenda-me se for capaz","Catch Me If You Can","bronze","Roube o avião comercial acoplado aos portões E3/E4 do aeroporto VCIA, dê ré, decole e voe 1 km."],
+  ["t39","Tanquinho invejável","Challenging Tank","bronze","Roube um tanque no sul da Mile Zero Air Station (Mariana County) e atire nos guardas."],
+  ["t40","Mão leve","Sneakthief","bronze","Use a Snap Gun na porta traseira da Richardson Jewelry, abra o cofre, apague as câmeras e desligue o alarme sem ser visto."],
+  ["t41","Jogada ensaiada clássica","A Classic Blitz Play","bronze","Roube um carro-forte e escape da zona vermelha (automático em That's Where The Money Is..., Cap. 4)."],
+  ["t42","O Estado da Curtição","The Goodtime State","bronze","Limpe 100% da névoa preta do mapa de Leonida voando de avião."],
+  ["t43","Fazendo a limpa","Pest Control","bronze","Roube 1 operação ilegal de cada uma das 9 gangues."],
+  ["t44","No início…","In The Beginning…","bronze","Compre e beba um Apple Martini no balcão do Ocean View Rooftop Bar (Ocean Beach)."],
+  ["t45","Infração capital","Capital Offense","bronze","Clone especificamente o Banshee AZUL na concessionária ao sul de Vice City (Cap. 3+) e saia estourando o vidro."],
+  ["t46","Bora pro boliche","Let's Go Bowling","bronze","Pegue os 3 itens dourados do Kingpin Bowling (Port Gellhorn): relógio, escopeta e cofre (senha 0300), e despiste a polícia."],
+  ["t47","Recorde pessoal","Personal Best","bronze","Atinja Força máxima com Jason e Lucia simultaneamente (treine sempre em dupla na academia para progresso 2x)."],
+  ["t48","Melhor fazer do que falar","Actions Speak Louder","bronze","Realize 500 ações que afetem seu Perfil Criminal (evite o nível Irredimível!)."],
+  ["t49","Azar, eu acho","Bad Luck, I Guess","bronze","Vá SOZINHO com a Lucia à Payday Loans de Little Cuba (Cap. 3+), limpe as 3 gavetas e fuja 100% A PÉ."],
+  ["t50","A verdade está lá fora","The Truth Is Out There","bronze","Vá SOZINHO após as 02h00 a noroeste do Starlet Motel, ache o carro piscando, veja o OVNI e ajude a mulher abduzida."],
+  ["t51","Strike","Ten Pin","bronze","De moto em Ocean Beach, derrube 10 pedestres no chute em menos de 60 segundos."],
+  ["t52","Lavou, tá novo","Dime on the Dollar","bronze","Lave US$ 250.000 em cédulas marcadas com receptadores (Yasmani paga mais)."],
+  ["t53","Eu mereço","Treat Yo Self","bronze","Gaste US$ 100.000 somados em lojas (armas, tunagem e tatuagens)."],
+  ["t54","Tudo reservado","Little Boxes","bronze","Compre as 8 garagens pagas no app Vice City Real Estate (US$ 160.000 totais, libera no Cap. 2)."],
+  ["t55","Tá na mão","On the Spot","bronze","Registre 10 carros baratos no app Scooter Bros (via Moses ou Pay 'n' Spray após comprar garagens)."]
+];
+
+const CHECKLIST = [
+  ["c01","História Principal (91/91)","Feche os 5 capítulos normalmente."],
+  ["c02","100 Tarefas Opcionais","Ícones roxos e pretos/rosas, entregas Moses/Randy e meditações."],
+  ["c03","39 de 39 Operações de Gangue","Colete todos os itens dourados (key valuables) de cada local."],
+  ["c04","22 de 22 Golpes a Bancos","Em pequenos: gaveta + cofre. Nos 8 grandes: gaveta + cofre + caixa-forte."],
+  ["c05","7 de 7 Lojas Payday Loans","Balcão + cofre da sala dos fundos após Credit Check (Cap. 3)."],
+  ["c06","34 de 35 Quebra e Pega (Smash 'N' Grabs)","Penhores e Joalherias — sempre limpe o cofre dos fundos."],
+  ["c07","50 de 91 Assaltos Rápidos (Stick Ups)","Conveniências, bebidas e fast-foods."],
+  ["c08","8 de 8 Grandes Cofres (Vaults Hit)","Siga carro-forte (dica US$ 10k Yasmani) em dupla; rende até US$ 205k cada."],
+  ["c09","US$ 100.000 em Narcóticos Receptados","Vem automático nas 39 Operações de Gangue + Flamingos."],
+  ["c10","US$ 100.000 em Joias Receptadas","Vem automático limpando as Joalherias."],
+  ["c11","US$ 250.000 em Cédulas Marcadas Lavadas","2 Grandes Bancos já batem a meta."],
+  ["c12","US$ 200.000 em Veículos Receptados","A Lista de 16 carros do Randy paga US$ 35k+ por carro intacto."],
+  ["c13","5 de 7 Conjuntos de Tesouro do Kenton","Mergulho com detector de metais."],
+  ["c14","15 de 18 Conjuntos de Cartas","Foque nos sets com duplicatas fáceis."],
+  ["c15","100 de 108 Locais Ambientais WAiNK","Escaneie a pé: marcos, esculturas, curiosidades, outdoors e tags."],
+  ["c16","33 de 33 Descobertas Subaquáticas","Naufrágios, aviões, submarinos e estruturas BURG."],
+  ["c17","30 de 34 Revistas, Livros e HQs","Soma 27 revistas únicas + 7 Book Swaps."],
+  ["c18","15 de 18 Meditações (faça 18 p/ troféu!)","Vá em dupla (Jason + Lucia = +2 por local) nos 10 pontos abertos."],
+  ["c19","100 de 125 Flamingos de Cocaína","Atire apenas nos flamingos de BICO PRETO E BRANCO."],
+  ["c20","2 de 2 Playlists Únicas","Escaneie os 2 pôsteres musicais."],
+  ["c21","70 de 79 Estilos Descobertos","Revistas escaneadas no WAiNK + 34 Relógios de Luxo em gangues."],
+  ["c22","30 de 40 Corridas Únicas Vencidas","Filtro Mapa > Atividades > Corridas."],
+  ["c23","10 de 13 Ouros em Desafios de Corrida","Escolha as 10 provas mais simples."],
+  ["c24","42 de 42 Ouros nos Estandes de Tiro","Griffin (18) + Rodgers Ranch (24). Passe de US$ 5 no balcão."],
+  ["c25","4 de 4 Vídeo Games Jogados","Para 100% basta abrir e sair dos 4; zere 1 deles para o troféu Meia-lua e soco."],
+  ["c26","5 de 7 Oponentes de Sinuca Vencidos","Rivais fixos em bares e cafés."],
+  ["c27","2 de 3 Campos de Minigolfe Jogados","King Gator, Frontier ou Dino Golf (golfe grande não conta)."],
+  ["c28","90 de 100 Cestas de Basquete","1 arremesso certeiro em 90 quadras diferentes."],
+  ["c29","42 de 42 Corridas de Drone (Top Fun)","14 locais x 3 provas. Só precisa bater o tempo nas 2 primeiras de cada local!"],
+  ["c30","300 de 397 Acrobacias (Stunts)","Priorize os 202 Voos sob Pontes de helicóptero/avião."],
+  ["c31","70 de 80 Desafios Gerais","8 categorias de 10. Deixe por último."],
+  ["c32","15 de 15 Decks de Caça do Bret Vogel","Exclusivo Jason (rifle Killtelligence SM-69 no ponto vital)."],
+  ["c33","200 de 277 Veículos Modelo-Base Escaneados","Escaneie o trânsito no WAiNK (carros Standout únicos não contam aqui)."],
+  ["c34","50 de 66 Armas Padrão Encontradas","Compre o estoque de uma Ammu-Nation (Expanded) com dinheiro dos bancos."],
+  ["c35","100 de 255 Animais Estudados","Apenas olhe com binóculo (R1/RB). Cães, gatos e peixes contam!"]
+];
+
+const routes={t05:'shooting',t09:'big_banks',t22:'drones',t24:'p13',t31:'meditations',t32:'p12',t34:'p09',t37:'p08',t38:'p02',t39:'p06',t40:'p07',t44:'p10',t45:'p01',t46:'p04',t49:'p03',t50:'p05',t51:'p10',t52:'fences',t54:'garages',c05:'p03',c08:'big_banks',c09:'fences',c10:'fences',c11:'fences',c12:'fences',c18:'meditations',c24:'shooting',c29:'drones',c32:'p12',c34:'arsenal'};
+const groups={
+t:[['Bronze','#eda476',[10,11,12,13,14,15,16,17,18,19,20,44,38,39,24,51,46,50,32,36,21,25,37,34,35,41,55,28,26,27,29,30,40,45,49,53,52,54,22,23,42,43,33,47,48,31]],['Prata','#d2ddec',[7,8,6,9,4,5]],['Ouro','#ffd06e',[2,3]],['Platina','#5ae6e1',[1]]],
+c:[['Primeiros passos','#72e2bf',[20,27,25,26]],['Ganhe ritmo','#81c4fb',[18,17,28,13,34,33,35,21]],['Avance na campanha','#d9afff',[2,5,1,7,9,10,12,11,8,4,3]],['Explore o mapa','#fac17c',[6,15,19,16,14,32,22]],['Desafios finais','#ff8fbd',[23,31,29,24,30]]]};
+const idOf=(v,n)=>v+String(n).padStart(2,'0'),rows=Object.fromEntries([...TROPHIES,...CHECKLIST].map(r=>[r[0],r]));
+
+﻿const extra=['platina',...Object.keys(EXTRA_LAYERS)];
+let guide=false,kind=src?.startsWith('t')?'t':'c',origin=routes[src]?src:'';
+const allowed=()=>guide?(origin==='c34'?[...extra,'arsenal']:extra):['garagem','arsenal','easter'];
+const matchesRoute=(p,r)=>r===p.id||r===p.cat;
+const related=p=>Object.keys(routes).filter(k=>matchesRoute(p,routes[k])).map(k=>rows[k][1]);
+const refer=p=>!guide?"":matchesRoute(p,routes[origin])?origin:Object.keys(routes).find(k=>matchesRoute(p,routes[k]))||'';
+const progress=()=>JSON.parse(localStorage.getItem('dossie_leonida_platina_v1')||'{}');
+function mode(v){
+ guide=v;origin='';enabled=new Set(allowed());$('groups').replaceChildren();$('q').value='';
+ history.replaceState(null,'',location.pathname+(v?'?guia=1':''));
+ searchMap();fitFullMap()
+}
+function sectionMode(v){kind=v;mode(true)}
+function syncTabs(){
+ for(const [id,on] of Object.entries({dl:!guide,gp:guide,goals:kind==='c',cups:kind==='t'}))$(id).setAttribute('aria-pressed',on);
+ $('guideNav').hidden=!guide;$('back').href='platina.html#'+(origin||(guide&&kind==='t'?'t10':''));
+ $('back').textContent=origin?'‹ Voltar ao guia':'Abrir checklist completo ↗';
+ $('q').placeholder=guide?'Buscar no guia ou no mapa':'Buscar locais ou categorias'
+}
+function locate(id){
+ origin=id;const r=routes[id],p=pool.find(p=>p.id===r);
+ $('q').value='';enabled=new Set([p?p.cat:r]);focusOnly=p?p.id:'';selectedId='';
+ if(p)pick(r);else{if(mobile())panel(false);paint();fitFullMap()}
+}
+function tasks(term){
+ const state=progress(),open=new Set([...$('groups').querySelectorAll('details[open]')].map(d=>d.id));
+ const pending=groups[kind].flatMap(g=>g[2]).map(n=>idOf(kind,n)).find(id=>!state[id]);
+ $('hint').textContent=pending?'Próximo passo sugerido · '+rows[pending][1]:'Tudo concluído!';
+ return groups[kind].map(([name,color,nums],i)=>{
+ const ids=nums.map(n=>idOf(kind,n)),key=kind+i;
+ const body=ids.filter(id=>!term||norm(rows[id].join(' ')).includes(term)).map(id=>{
+ const r=routes[id],pts=r?pool.filter(p=>matchesRoute(p,r)):[];
+ return `<div class=task><a href="platina.html#${id}">${state[id]?'✓ ':''}${rows[id][1]} ↗</a>${pts.length?`<button onclick="locate('${id}')">◎ ${pts.length===1?'Ver referência':pts.length+' locais relacionados'}</button>`:'<small>Sem ponto cadastrado</small>'}</div>`
+ }).join('');
+ return body?`<details class=tier id="${key}" style="--c:${color}" ${term||open.has(key)||(!$('groups').children.length&&ids.includes(origin))?'open':''}><summary>${name}<small>${ids.filter(id=>state[id]).length} / ${ids.length}</small></summary>${body}</details>`:''
+ }).join('')
+}
+window.addEventListener('pageshow',e=>{if(e.persisted&&guide)paint()});
+window.addEventListener('storage',()=>{if(guide)paint()});
+
 function panel(open){
  const w=stage.clientWidth;
  $('menu').hidden=!open;$('openMenu').hidden=open;
@@ -631,32 +798,32 @@ function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowe
 function eye(on){
  return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(on?'<path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/>':'<path d="M3 3l18 18M9 5a10 10 0 0 1 13 7l-3 4M6 6q-3 2-4 6 6 10 15 6M10 10a3 3 0 0 0 4 4"/>')+'</svg>'
 }
-function allMap(){const on=!pinsLayer.children.length;focusOnly='';$('q').value='';selectedId='';enabled=new Set(on?keys:[]);paint()}
-function searchMap(){focusOnly='';selectedId='';$('scroll').scrollTop=0;paint()}
+function allMap(){origin='';const on=!pinsLayer.children.length;focusOnly='';$('q').value='';selectedId='';enabled=new Set(on?allowed():[]);paint()}
+function searchMap(){origin='';focusOnly='';selectedId='';$('scroll').scrollTop=0;paint()}
 function flip(ks){focusOnly='';selectedId='';let on=ks.some(k=>enabled.has(k));ks.forEach(k=>on?enabled.delete(k):enabled.add(k));paint()}
 function nameOf(p){return p.title}
+function showItem(id){enabled.add(pool.find(p=>p.id===id).cat);focusOnly='';pick(id)}
 function pick(id){
  const p=pool.find(p=>p.id===id);selectedId=id;if(mobile())panel(false);paint();centerOnWorld(p.wx,p.wy,3.2)
 }
 function paint(){
  const term=norm($('q').value.trim());
- const visible=pool.filter(p=>term?norm([p.title,cats[p.cat][1],p.region,p.steps.join(' ')].join(' ')).includes(term):enabled.has(p.cat)&&(!focusOnly||focusOnly===p.id));
+ const visible=pool.filter(p=>allowed().includes(p.cat)).filter(p=>term?norm([p.title,...(guide?related(p):[]),cats[p.cat][1],p.region,p.steps.join(' ')].join(' ')).includes(term):enabled.has(p.cat)&&(!focusOnly||focusOnly===p.id));
  $('visibility').innerHTML=eye(visible.length>0)+(visible.length?'Ocultar tudo':'Mostrar tudo');
  const collapsed=[...$('groups').children].map(d=>!d.open);
- $('groups').hidden=!!term;$('results').hidden=!term;
- $('groups').innerHTML=sets.map(([title,icon,...group],i)=>`<details ${collapsed[i]?'':'open'}><summary><button class="eye ${group.some(k=>enabled.has(k))?"":"off"}" title="${group.some(k=>enabled.has(k))?"Ocultar":"Mostrar"} ${title}" aria-label="Alternar ${title}" onclick="event.preventDefault();flip(['${group.join("','")}'])">${eye(group.some(k=>enabled.has(k)))}</button>${title}</summary>`+group.map(k=>{
- const a=pool.filter(p=>p.cat===k),[sym,label,color]=cats[k];
- return `<button class=row aria-pressed="${enabled.has(k)}" onclick="flip(['${k}'])"><i style="color:${color}">${sym}</i><span>${label}</span><small>${a.length}</small></button>`
+ syncTabs();$('groups').hidden=!!term&&!guide;$('results').hidden=!term;
+ $('groups').innerHTML=guide?tasks(term):sets.map(([title,icon,...group],i)=>`<details ${collapsed[i]?'':'open'}><summary><button class="eye ${group.some(k=>enabled.has(k))?"":"off"}" title="${group.some(k=>enabled.has(k))?"Ocultar":"Mostrar"} ${title}" aria-label="Alternar ${title}" onclick="event.preventDefault();flip(['${group.join("','")}'])">${eye(group.some(k=>enabled.has(k)))}</button>${title}</summary>`+group.map(k=>{
+ return pool.filter(p=>p.cat===k).map(p=>`<button class=row onclick="showItem('${p.id}')"><i>${p.icon}</i><span>${p.title}</span></button>`).join("")
  }).join('')+'</details>').join('');
  $('results').innerHTML=!term?'':(visible.map(p=>`<button onclick="pick('${p.id}')">${nameOf(p)}<small>${p.region} · Cap. ${p.chap}+</small></button>`).join('')||'<p>Nenhum local com estes filtros.</p>');
  const p=visible.find(p=>p.id===selectedId);
  $('card').hidden=!p;
- if(p)$('card').innerHTML=`<div class="row spread"><small>Cap. ${p.chap}+ · ${p.region}</small><button onclick="selectedId='';paint()" aria-label="Fechar ficha">×</button></div><h3>${nameOf(p)}</h3><p>${p.alert||''}</p><ol>${p.steps.map(x=>'<li>'+x+'</li>').join('')}</ol><div class=row><button onclick="centerOnWorld(${p.wx},${p.wy},4.2)">Rua</button></div><a href="${$('back').href}">‹ Voltar ao guia</a>`;
+ if(p)$('card').innerHTML=`<div class="row spread"><small>Cap. ${p.chap}+ · ${p.region}</small><button onclick="selectedId='';paint()" aria-label="Fechar ficha">×</button></div><h3>${nameOf(p)}</h3><p>${p.alert||''}</p><ol>${p.steps.map(x=>'<li>'+x+'</li>').join('')}</ol><div class=row><button onclick="centerOnWorld(${p.wx},${p.wy},4.2)">Rua</button></div><a href="platina.html#${refer(p)}">‹ Voltar ao guia</a>`;
  pinsLayer.innerHTML=visible.map(p=>{const {u,v}=worldToUV(p.wx,p.wy);return `<button class="map-pin ${p.id===selectedId?'is-selected':''}" title="${nameOf(p)}" style="background:${cats[p.cat][2]}" data-u="${u}" data-v="${v}" onclick="pick('${p.id}')">${p.icon}</button>`}).join('');
  positionPinsOnScreen()
 }
 
-if(mobile())panel(false);
+guide=!!(routes[src]||target?.startsWith('p')||extra.includes(layer)||params.has('guia'));enabled=new Set(allowed());if(mobile())panel(false);
 if(keys.includes(layer))enabled=new Set([layer]);
 const point=pool.find(p=>p.id===target);
 if(point){enabled=new Set([point.cat]);focusOnly=point.id;pick(point.id)}else{paint();fitFullMap()}
