@@ -7,7 +7,7 @@ h1,h2,.cta{font:clamp(45px,7vw,84px)/.96 display;text-transform:uppercase;margin
 button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}button:focus-visible{outline:3px solid aqua;outline-offset:5px}
 #deck{display:flex;justify-content:center;gap:2.4%;margin:clamp(40px,7vh,75px) auto;perspective:1300px}
 .card{width:30%;max-width:225px;aspect-ratio:.695;position:relative;transform:rotate(var(--angle)) translateY(var(--y));transition:transform .32s;container-type:inline-size;border-radius:7%/5%}
-.card:hover,.card:focus-visible{transform:translateY(-9%) rotate(0);z-index:2}
+.card:enabled:hover,.card:enabled:focus-visible{transform:translateY(-9%) rotate(0);z-index:2}
 .face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(135deg,#ffec94,#ff619e 40%,#b84692,#ffb274);box-shadow:0 16px 24px #05010b99;backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.32,.07,.64,1)}
 .face:before{content:'';position:absolute;inset:1.4%;border-radius:inherit;background:#111110}
 .art{position:absolute;width:95%;left:2.5%;top:2%;height:33%}.bottom{transform:rotate(180deg);top:auto;bottom:2%}
@@ -16,13 +16,41 @@ button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;paddin
 .front{transform:rotateY(-180deg);display:grid;align-content:center;gap:7cqw}.front b{font:10cqw display;position:relative;text-transform:uppercase}.flip .back{transform:rotateY(180deg)}.flip .front{transform:rotateY(0)}
 .shot{display:block;position:relative;overflow:hidden;aspect-ratio:1.84;background:#17101e}.shot img{position:absolute;width:320%;left:-110%;top:50%;transform:translateY(-50%)}.front .shot{margin:0 4%}
 .link{font-size:16px;color:#e5d1e1;text-decoration:underline;text-underline-offset:5px;padding:12px}.link:hover{color:white}
-#info{max-width:700px;margin:20px auto;background:#14121d;border:1px solid #ef9d8655;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;animation:pop .35s ease-out}#info .shot{aspect-ratio:1.6}#info .map{aspect-ratio:1.28}#info .wide{aspect-ratio:1.82}#info p{padding:0 14px 10px}h2{font-size:36px;color:#ffd277;margin:12px 0 0}.cta{font-size:24px;color:#201021;background:linear-gradient(105deg,#ff77b6,#ffdc70);padding:17px 28px;border-radius:10px;margin:6px auto;display:block;box-shadow:0 4px #ad496c}.cta:hover{filter:brightness(1.12)}
+h2{font-size:36px;color:#ffd277;margin:12px 0 0}.cta{font-size:24px;color:#201021;background:linear-gradient(105deg,#ff77b6,#ffdc70);padding:17px 28px;border-radius:10px;margin:6px auto;display:block;box-shadow:0 4px #ad496c}.cta:hover{filter:brightness(1.12)}
 video{width:100%;aspect-ratio:16/9;background:black;border-radius:12px;max-height:65vh;margin-top:15px}[hidden]{display:none!important}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:600px){h1{font-size:12.6vw}body{font-size:17px}.card{width:31%}#deck{gap:1.3%;margin:52px auto}#info{display:block;max-width:365px}#info .shot{aspect-ratio:2.25}#info .map{aspect-ratio:1.65}#info .wide{aspect-ratio:1.88}#info h2{font-size:28px}#result h1{font-size:10vw}main{padding:18px 0}small{font-size:10px}}
+ 
+.art{height:25%}.logo{top:25%;height:50%;background-position:center 64%}
+.shot img{width:100%;left:0;transform:translateY(-48%)}
+[data-car="0"] .shot img{transform:translateY(-55%)}
+.card.flip{transform:translateY(-6%) scale(1.08);z-index:5}
+#intro h1{font-size:min(12.7vw,12svh,110px);line-height:.97;margin:0}
+#intro h1>*{display:block;animation:pop .5s both}
+#intro h1 em{font-size:1.03em;animation-delay:.25s}
+#intro p{font-size:clamp(22px,3vw,34px);margin-top:18px;color:#fff;animation:pop .45s .6s both}
+#deck{margin:clamp(36px,6svh,64px) auto 24px}
+.card{max-width:min(225px,26svh)}
+.card:disabled{pointer-events:none;opacity:1}
+#deck.busy .card{animation:mix 1.95s .83s cubic-bezier(.45,0,.3,1) both}
+@keyframes mix{
+0%{opacity:0;transform:translateX(var(--stack)) translateY(24%) scale(.8)}
+14%{opacity:1;transform:translateX(var(--stack)) rotate(var(--angle))}
+34%{transform:translateX(var(--cross)) translateY(var(--lift)) rotate(var(--turn));z-index:var(--layer)}
+52%{transform:translateX(var(--stack)) rotate(var(--turn));z-index:var(--layer)}
+72%{transform:translateX(0) translateY(var(--lift)) rotate(var(--angle));z-index:1}
+84%{transform:translateX(var(--stack)) rotate(var(--angle))}
+100%{transform:rotate(var(--angle)) translateY(var(--y))}}
+#result{max-width:510px;margin:auto;padding-bottom:10px}
+#result h1{font-size:clamp(30px,8.6vw,49px);animation:pop .38s both;margin:0 auto 16px}
+#info .shot{border-radius:16px;aspect-ratio:2.18;animation:pop .42s .16s both}
+#info h2{animation:pop .4s .6s both;font-size:32px;margin:18px 0 0}
+#info p{animation:pop .4s .82s both;margin:8px auto 18px;max-width:460px}
+#routeBox{position:relative;display:grid;place-items:center;background:#100f1a;border-radius:16px;overflow:hidden;animation:pop .4s 1.3s both}
+.route{width:100%;display:block;grid-area:1/1}
+#status{grid-area:1/1;font-size:16px;padding:14px}
+.cta{margin:22px auto 0;animation:pop .4s both}
+@media(max-width:600px){body{font-size:17px}.card{width:30.5%}#deck{gap:1.8%}main{padding:22px 0}#result{width:96%}#info h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.art{height:25%}.logo{top:25%;height:50%;background-position:center 56%}.shot:not(.map) img{width:100%;left:0;transform:translateY(-55%)}#info .shot:not(.map){aspect-ratio:2.18}.cta{font-size:21px;padding:15px 19px}#intro h1{font-size:clamp(34px,10vw,82px)}#intro em{white-space:nowrap}.shot.bay img{width:100%;left:0}.shot:not(.map) img{transform:translateY(-48%)}.card:first-child .shot img,#info[data-car="0"] .shot:not(.map) img{transform:translateY(-55%)}.logo{background-position:center 64%}#info{max-width:850px;grid-template-columns:40% 60%;margin:14px auto}#info .route{display:block;width:100%;height:auto}#info p{padding:0 18px 8px}#result h1{font-size:clamp(30px,7vw,64px)}.card.flip{transform:translateY(-6%) scale(1.08);z-index:3}
-@media(max-width:680px){#info{display:flex;flex-direction:column;max-width:460px}#info>div{width:100%}#info .shot:not(.map){display:none}#info p{font-size:16px;margin:7px auto}#result h1{font-size:9vw}#info h2{margin:10px auto 0}#result .cta{margin:12px auto}main:has(#result:not([hidden])){padding:12px 0}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdd66"/><stop offset="1" stop-color="#ff519f"/></linearGradient>
@@ -30,11 +58,10 @@ video{width:100%;aspect-ratio:16/9;background:black;border-radius:12px;max-heigh
 <symbol id="city" viewBox="0 0 220 110"><circle cx="110" cy="74" r="66" fill="url(#sun)"/><path stroke="#171019" stroke-width="225" stroke-dasharray="0" d=""/><path stroke="#111110" stroke-width="3" d="M0 38H220M0 49H220M0 59H220M0 68H220M0 76H220"/>
 <path fill="#111110" d="M0 110V90H44V75H62V91H76V62H88V88H99V70H111V81H122V52H127V43H129V52H135V83H142V65H156V84H167V73H180V91H220V110Z"/>
 <use href="#palm" transform="translate(24 108) scale(.88)"/><use href="#palm" transform="translate(196 106) scale(-1 1)"/><path stroke="#ffaf82" d="M79 69h6m-6 5h6m40-14h6m-6 6h6m-6 6h6m20 2h7"/></symbol></defs></svg>
-<main><small>Garagem secreta</small>
-<section id="intro"><h1>Escolha <em>uma carta</em></h1><p>Descubra onde procurar um carro raro em GTA VI.</p>
+<main><section id="intro"><h1><span>VOCÊ GANHOU UM</span> <em>PRESENTE GRÁTIS</em></h1><p>Escolha uma carta</p>
 <div id="deck"></div></section>
 <section id="result" hidden aria-live="polite"><h1 id="nameCar"></h1><div id="info"></div>
-<button class="cta play">▶ &nbsp; Ver mais segredos</button></section>
+<button hidden class="cta play">▶ &nbsp; Ver mais segredos</button></section>
 <section id="movie" hidden><h1>Por dentro do <em>Dossiê</em></h1><video controls playsinline preload="none" src="filme.mp4"></video></section></main>
 <script>
 const cars=[
@@ -44,17 +71,75 @@ const cars=[
 const $=id=>document.getElementById(id),video=document.querySelector('video'),art='<svg class="art"><use href="#city"/></svg><svg class="art bottom"><use href="#city"/></svg>'
 const shot=(src,alt,cls='')=>'<span class="shot '+cls+'"><img alt="'+alt+'" src="'+src+'"></span>'
 let timer
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const durations={'viceport.gif':10600,'bayside.gif':8100,'casanova.gif':12400}
+const deck=$('deck'),cta=document.querySelector('.cta')
+deck.classList.add('busy')
+const order=[0,1,2]
+for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+function revealButton(){
+ cta.hidden=false
+ if(cta.getBoundingClientRect().top<innerHeight+90)cta.scrollIntoView({behavior:reduce?'instant':'smooth',block:'nearest'})
+}
+function track(ms){
+ let last=performance.now()
+ function tick(now){
+  if(!document.hidden)ms-=Math.min(100,now-last)
+  last=now
+  if(ms>0)requestAnimationFrame(tick);else revealButton()
+ }
+ requestAnimationFrame(tick)
+}
+async function route(source,map,place){
+ const box=$('routeBox'),status=$('status')
+ try{
+  const blob=await source
+  if(!blob)throw Error()
+  const img=new Image()
+  img.alt='Mapa e chegada a '+place;img.className='route'
+  await new Promise((resolve,reject)=>{
+   img.onload=resolve;img.onerror=reject;img.src=URL.createObjectURL(blob)
+   box.append(img)
+  })
+  status.hidden=true
+  if(box.getBoundingClientRect().bottom>innerHeight+12)box.scrollIntoView({block:"nearest",behavior:reduce?"instant":"smooth"})
+  track(durations[map])
+ }catch{
+  status.textContent='Não foi possível carregar o trajeto. '
+  const retry=document.createElement('button');retry.className='link';retry.textContent='Tentar novamente'
+  retry.onclick=()=>{status.textContent='Carregando trajeto…';route(loadRoute(map),map,place)}
+  status.append(retry)
+ }
+}
+function loadRoute(map){return fetch(map).then(r=>r.ok?r.blob():null).catch(()=>null)}
+
 function show(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;window.scrollTo(0,0)}
-cars.forEach(([name,place,hint,pic,map],i)=>{
+order.forEach((id,i)=>{
+const [name,place,hint,pic,map]=cars[id]
 const b=document.createElement('button'),n='<span class="num">0'+(i+1)+'</span>'
 b.className='card';b.style.cssText='--angle:'+(i-1)*6+'deg;--y:'+(i===1?-4:3)+'%';b.setAttribute('aria-label','Revelar carta '+(i+1))
+b.disabled=true;b.dataset.car=id
+b.style.cssText+=';--stack:'+(1-i)*107+'%;--cross:'+(1-i)*195+'%;--lift:'+(i===1?12:-8)+'%;--turn:'+(1-i)*10+'deg;--layer:'+(3-i)
 b.innerHTML='<span class="face back">'+art+'<span class="logo"></span>'+n+n+'</span><span class="face front"><b>'+name+'</b>'+shot(pic,name)+'<b>'+place+'</b></span>'
 $('deck').append(b)
-b.onclick=()=>{if(timer)return;b.classList.add('flip');const preload=document.createElement('link');preload.rel='preload';preload.as='image';preload.href=map;document.head.append(preload)
-timer=setTimeout(()=>{$('nameCar').textContent=name;$('info').innerHTML='<div>'+shot(pic,name)+'<h2>'+place+'</h2><p>'+hint+'</p></div>'+'<img class="route" src="'+map+'" alt="Mapa e chegada a '+place+'">';document.getElementById("info").dataset.car=i;show('result');$('result').querySelector('button').focus({preventScroll:true})},matchMedia('(prefers-reduced-motion:reduce)').matches?0:2000)
+b.onclick=()=>{if(timer)return;b.classList.add('flip');const source=loadRoute(map)
+for(const item of deck.children)item.disabled=true
+timer=setTimeout(()=>{
+ $('nameCar').textContent=name
+ $('info').dataset.car=id
+ $('info').innerHTML=shot(pic,name)+'<h2>'+place+'</h2><p>'+hint+'</p><div id="routeBox" style="aspect-ratio:580/'+(id===0?316:558)+'"><span id="status">Carregando trajeto…</span></div>'
+ show('result')
+ setTimeout(()=>route(source,map,place),reduce?0:1650)
+},reduce?0:2000)
 try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g).connect(a.destination);o.frequency.value=440;o.frequency.exponentialRampToValueAtTime(880,a.currentTime+.18);g.gain.value=.055;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.36);o.onended=()=>a.close();o.start();o.stop(a.currentTime+.4)}catch{}
 }})
+function unlock(){
+ deck.classList.remove('busy')
+ for(const item of deck.children)item.disabled=false
+}
+Promise.all(Array.from(deck.children).flatMap(b=>b.getAnimations().map(a=>a.finished.catch(()=>{})))).then(unlock)
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{clearTimeout(timer);show('movie');video.play().catch(()=>{});video.focus()})
 </script></html>
+
 
 
