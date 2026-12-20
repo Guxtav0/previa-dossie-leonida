@@ -82,13 +82,25 @@ function revealButton(){
  if(cta.getBoundingClientRect().top<innerHeight+90)cta.scrollIntoView({behavior:reduce?'instant':'smooth',block:'nearest'})
 }
 function track(ms){
- let last=performance.now()
- function tick(now){
-  if(!document.hidden)ms-=Math.min(100,now-last)
-  last=now
-  if(ms>0)requestAnimationFrame(tick);else revealButton()
+ let start,clock
+ function finish(){
+  ms-=performance.now()-start
+  if(ms>0){resume();return}
+  document.removeEventListener('visibilitychange',change)
+  revealButton()
  }
- requestAnimationFrame(tick)
+ function resume(){
+  start=performance.now()
+  clock=setTimeout(finish,Math.ceil(ms))
+ }
+ function change(){
+  if(document.hidden){
+   clearTimeout(clock)
+   ms-=performance.now()-start
+  }else resume()
+ }
+ document.addEventListener('visibilitychange',change)
+ if(!document.hidden)resume()
 }
 async function route(source,map,place){
  const box=$('routeBox'),status=$('status')
@@ -140,6 +152,7 @@ function unlock(){
 Promise.all(Array.from(deck.children).flatMap(b=>b.getAnimations().map(a=>a.finished.catch(()=>{})))).then(unlock)
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{clearTimeout(timer);show('movie');video.play().catch(()=>{});video.focus()})
 </script></html>
+
 
 
 
