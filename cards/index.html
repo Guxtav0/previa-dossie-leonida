@@ -53,7 +53,7 @@ video{width:100%;aspect-ratio:16/9;background:black;border-radius:12px;max-heigh
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 #offer{margin:20px auto 6px;animation:pop .45s both;scroll-margin:18px}
-#offer a{display:flex;align-items:center;justify-content:center;gap:10px;margin:auto;width:min(100%,480px);min-height:60px;padding:16px 8px;font:clamp(19px,5.5vw,30px)/1.1 display,Arial;color:#051e18;background:linear-gradient(110deg,#46f1b1,#adfa76);border-radius:12px;text-decoration:none;box-shadow:0 4px #18845c,0 6px 30px #23e9ab24}
+#offer a,#offer button{display:flex;align-items:center;justify-content:center;gap:10px;margin:auto;width:min(100%,480px);min-height:60px;padding:16px 8px;font:clamp(19px,5.5vw,30px)/1.1 display,Arial;color:#051e18;background:linear-gradient(110deg,#46f1b1,#adfa76);border-radius:12px;text-decoration:none;box-shadow:0 4px #18845c,0 6px 30px #23e9ab24}
 #offer a:hover{filter:brightness(1.1)}
 #offer a:focus-visible{outline:3px solid white;outline-offset:6px}
 #offer p{margin:15px 0 0;font-size:clamp(13px,3.4vw,16px)}
@@ -98,8 +98,9 @@ main:has(#story:not([hidden])){width:min(97vw,1100px)}
 }
 
 #result .play{width:min(100%,420px);min-height:62px;animation:none;position:relative;overflow:hidden;scroll-margin-bottom:18px;margin-top:14px;font-size:clamp(18px,5.5vw,24px);padding:15px 8px;transition:background .24s,color .24s}
-#result .play:disabled{cursor:not-allowed;opacity:1;color:#f4e3ee;-webkit-text-fill-color:currentColor;background:#392839;box-shadow:inset 0 0 0 1px #94647f;filter:none}
-#result .play:disabled:after{content:'';position:absolute;bottom:0;left:0;height:4px;width:100%;background:linear-gradient(100deg,#ff66bc,#ffdd60);transform-origin:left;transform:scaleX(var(--progress,0))}
+#offer button:disabled,#result .play:disabled{cursor:not-allowed;opacity:1;color:#f4e3ee;-webkit-text-fill-color:currentColor;background:#392839;box-shadow:inset 0 0 0 1px #94647f;filter:none}
+#offer button:disabled:after,#result .play:disabled:after{content:'';position:absolute;bottom:0;left:0;height:4px;width:100%;background:linear-gradient(100deg,#ff66bc,#ffdd60);transform-origin:left;transform:scaleX(var(--progress,0))}
+#offer button{position:relative;overflow:hidden}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdd66"/><stop offset="1" stop-color="#ff519f"/></linearGradient>
@@ -238,7 +239,15 @@ const chapters=[
 function startStory(){
  show('story')
  $('story').append(offer)
- let i=0,follow=true
+ const wait=document.createElement('button')
+ wait.disabled=true
+ wait.type='button'
+ wait.setAttribute('aria-label','Aguarde a apresenta??o dos cards')
+ linkVSL.replaceWith(wait)
+ offer.hidden=false
+ const interval=1500,total=(chapters.length-1)*interval
+ let i=0,follow=true,elapsed=0,last=performance.now(),frame
+
  const stop=()=>follow=false
  window.addEventListener('wheel',stop,{passive:true})
  window.addEventListener('touchmove',stop,{passive:true})
@@ -247,12 +256,31 @@ function startStory(){
  if(!tag)el.className='break'
  el.innerHTML=(tag?'<header>'+tag+'</header>':'')+'<h3>'+line+'</h3>'+(desc?'<p>'+desc+'</p>':'')
  $('trail').append(el)
- const done=i===chapters.length
- if(done)offer.hidden=false
- if(follow)(done?offer:el).scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
- if(!done)setTimeout(add,2000)
+ if(follow)offer.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
  }
- add()
+ function tick(){
+  const now=performance.now()
+  elapsed+=now-last
+  last=now
+  if(i<chapters.length && elapsed>=i*interval)add()
+  if(i===chapters.length){
+   wait.replaceWith(linkVSL)
+   document.removeEventListener('visibilitychange',visibility)
+   window.removeEventListener('wheel',stop)
+   window.removeEventListener('touchmove',stop)
+   return
+  }
+  const label='Avan\u00e7ar em '+Math.max(1,Math.ceil((total-elapsed)/1000))+'s'
+  if(wait.textContent!==label)wait.textContent=label
+  wait.style.setProperty('--progress',Math.min(1,elapsed/total))
+  frame=requestAnimationFrame(tick)
+ }
+ function visibility(){
+  cancelAnimationFrame(frame)
+  if(!document.hidden){last=performance.now();tick()}
+ }
+ document.addEventListener('visibilitychange',visibility)
+ tick()
 }
 cta.onclick=()=>{
  if(cta.disabled)return
