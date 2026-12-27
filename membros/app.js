@@ -1,5 +1,5 @@
 const main=document.querySelector('main'),dialog=document.querySelector('dialog'),brand='<div class="brand"><img src="dossie.svg" alt=""><b>Dossiê<br><em>Leônida</em></b></div>'
-const products=[['dossie','Dossiê Leônida','77acprk_1476974'],['taticas','Táticas de Infiltração e Fuga','x2vv8y8_1479424'],['cofres','Rotas de Cofres & Dinheiro Rápido','pa5e6r3_1477746'],['platina_mapa','Guia da Platina + Mapa Interativo','itwhxia_1496428']]
+const products=[['dossie','Dossiê Leônida','77acprk_1476974'],['taticas','Táticas de Infiltração e Fuga','x2vv8y8_1479424'],['cofres','Rotas de Cofres & Dinheiro Rápido','pa5e6r3_1477746'],['platina_mapa','Guia da Platina','itwhxia_1496428']]
 let owned=new Set(),news=[],page='home',person,recovery=false
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const btn=(id,title,c='')=>`<button type="button" class="${c}" data-do="${id}">${title}</button>`
@@ -40,7 +40,7 @@ function atlasPage(){
  const rights=products.map(([key],i)=>owned.has(key)?i:-1).filter(i=>i>=0)
  if(!rights.length)return btn('products','Ver produtos','cta')
  const i=['all','taticas','cofres','platina'].indexOf(category)
- return `<section class="atlas"><div class="maphead"><button class="pill" data-do="expandMap">Tela cheia ↗</button></div><iframe title="Mapa interativo de Leônida" id="original" src="../index.html?guia=1&membro=${rights.join(',')}&aba=${i}&perfil=${encodeURIComponent(person.id)}&v=44"></iframe></section>`
+ return `<section class="atlas"><div class="maphead"><button class="pill" data-do="expandMap">Tela cheia ↗</button></div><iframe title="Mapa interativo de Leônida" id="original" src="../index.html?guia=1&membro=${rights.join(',')}&aba=${i}&perfil=${encodeURIComponent(person.id)}&v=45"></iframe></section>`
 }
 function openAtlas(){}
 window.addEventListener('message',e=>{
@@ -52,7 +52,7 @@ window.addEventListener('message',e=>{
  if(action!=='locked'||permits(i))return
  const url=checkout(i,owned)
  if(!url)return show('products')
- if(!window.open(url,'_blank','noopener'))location.href=url
+ window.open(url,'_blank','noopener,noreferrer')
 })
 function home(){
 const feed=news.map(n=>{
@@ -86,7 +86,7 @@ if(k==='expandMap'){const on=main.querySelector('.atlas').classList.toggle('full
 if(k==='close')return dialog.close()
 if(k==='logout'){gate();return}
 if(k==='refresh')return load()
-if(/^buy[0-3]$/.test(k)){const url=checkout(i,owned);if(!url)return show('products');if(!window.open(url,'_blank','noopener'))location.href=url;return}
+if(/^buy[0-3]$/.test(k)){const url=checkout(i,owned);if(!url)return show('products');window.open(url,'_blank','noopener,noreferrer');return}
 if(titles[k])return gate(k)
 if(/^product[0-3]$/.test(k)){if(!owned.has(products[i][0]))return
 if(i){category=['all','taticas','cofres','platina'][i];return show('map')}
