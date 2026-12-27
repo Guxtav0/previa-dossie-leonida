@@ -36,13 +36,9 @@ document.addEventListener('submit',e=>{
 function load(){show('home')}
 const demo=true
 let mapView,category='all'
-const videoIds=['a02','a05','a06']
-const layers=[['all','Todos'],['video','▶ Vídeos',0],['garagem','Carros',0],['arsenal','Arsenal',0],['easter','Segredos',0],['taticas','Infiltração e fuga',1],['cofres','Cofres',2],['platina','Platina PRO',3],['fav','★ Favoritos'],['done','✓ Encontrados']]
-const permits=i=>i==null||owned.has(products[i][0])
-const extras=[['p09','taticas','Fuga pelos trilhos'],['g03','taticas','Entrada na Hog Stars Garage'],['p04','cofres','Cofre do Kingpin Bowling'],['p11','cofres','Yasmani e os grandes bancos']].map(([id,cat,title])=>({...PINS.find(p=>p.id===id),cat,title,id:cat+id}))
-const allPins=[...PINS,...extras]
+const permits=i=>owned.has(products[i][0])
 const mapHero=()=>owned.size?`<button class="explore" data-do="map"><small>DOSSIÊ LEÔNIDA &nbsp; / &nbsp; MAPA INTERATIVO</small><strong>Explore Leônida</strong><span>Abrir mapa ↗</span></button>`:''
-const simulation=()=>demo?`<label class="simulate">SIMULAR ACESSO <select id="access" aria-label="Simular acesso">${['Entrada','Entrada + Infiltração','Entrada + Cofres','Entrada + PRO','Tudo liberado'].map((t,i)=>'<option value="'+i+'" '+(profileIndex===i?'selected':'')+'>'+t+'</option>').join('')}</select></label>`:''
+const simulation=()=>demo?`<label class="simulate">SIMULAR ACESSO <select id="access" aria-label="Simular acesso">${['Entrada','Entrada + Infiltração','Entrada + Cofres','Entrada + PRO','Tudo liberado',...(profileIndex===5?['Personalizado']:[])].map((t,i)=>'<option value="'+i+'" '+(profileIndex===i?'selected':'')+'>'+t+'</option>').join('')}</select></label>`:''
 let profileIndex=0
 function simulate(n){
  profileIndex=n
@@ -51,55 +47,23 @@ function simulate(n){
 }
 document.addEventListener('change',e=>{if(demo&&e.target.id==='access'){simulate(+e.target.value);show(page)}})
 function atlasPage(){
- return `<section class="atlas"><div class="maphead"><h2>Mapa <em>interativo</em></h2>${simulation()}</div><div class="filters">${layers.map(([key,title,i])=>'<button data-layer="'+key+'">'+(permits(i)?'':'🔒 ')+title+'</button>').join('')}</div><div class="atlasgrid"><div id="world" aria-label="Mapa de Leônida"></div><aside><input id="findpin" type="search" placeholder="Buscar nesta categoria" aria-label="Buscar nesta categoria"><div id="count"></div><div id="spots"></div></aside></div></section>`
+ const rights=products.map(([key],i)=>owned.has(key)?i:-1).filter(i=>i>=0)
+ if(!rights.length)return btn('products','Ver produtos','cta')
+ const i=['all','taticas','cofres','platina'].indexOf(category)
+ const url=demo?'../index.html':'mapa.html'
+ return `<section class="atlas"><div class="maphead">${simulation()}<button class="pill" data-do="expandMap">Tela cheia ↗</button></div><iframe title="Mapa interativo de Leônida" id="original" src="${url}?guia=1&membro=${rights.join(',')}&aba=${i}&perfil=${encodeURIComponent(person.id)}&v=41"></iframe></section>`
 }
-function openAtlas(){
- const root=main.querySelector('.atlas'),world=root.querySelector('#world'),list=root.querySelector('#spots'),search=root.querySelector('input')
- const key='map-v1-'+person.id,flags=JSON.parse(localStorage.getItem(key)||'{}')
- const bounds=[[-2816,0],[0,2304]],m=mapView=L.map(world,{crs:L.CRS.Simple,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,minZoom:-4,maxZoom:3,zoomSnap:.1,zoomDelta:.65,attributionControl:false,maxBounds:[[-3400,-1100],[550,3400]],maxBoundsViscosity:.9})
- L.imageOverlay('atlas.webp',bounds).addTo(m)
- const group=L.layerGroup().addTo(m)
- const pos=p=>[(p.wy-12288)/8,(p.wx+12288)/8]
- const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- const visible=allPins.filter(p=>permits(layers.find(a=>a[0]===p.cat)?.[2]))
- function detail(p){
-  m.setView(pos(p),Math.max(m.getZoom(),0),{animate:false})
-  const idx=videoIds.indexOf(p.id)
-  popup(`<div class="pininfo"><small>${esc(p.region)}</small><h2>${esc(p.title)}</h2>${idx>=0?btn('clip'+idx,'▶ Assistir à rota','cta'):''}<ol>${p.steps.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><p>${esc(p.alert||'')}</p><div class="filters">${[['fav','★ Favorito'],['done','✓ Encontrado']].map(([f,t])=>'<button aria-pressed="'+!!flags[p.id+f]+'" data-flag="'+f+'">'+t+'</button>').join('')}</div></div>`)
-  dialog.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{let k=p.id+b.dataset.flag;flags[k]=!flags[k];localStorage.setItem(key,JSON.stringify(flags));b.setAttribute('aria-pressed',flags[k]);draw(false)})
- }
- function draw(fit=true){
-  group.clearLayers()
-  const q=norm(search.value.trim())
-  const pins=visible.filter(p=>(category==='all'||category===p.cat||category==='video'&&videoIds.includes(p.id)||['fav','done'].includes(category)&&flags[p.id+category])&&norm(p.title+' '+p.region).includes(q)).sort((a,b)=>Number(videoIds.includes(b.id))-Number(videoIds.includes(a.id)))
-  root.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===category))
-  root.querySelector('#count').innerHTML=pins.length+' guias · '+pins.filter(p=>flags[p.id+'done']).length+' encontrados'+(category==='platina'?'<a target="_blank" rel="noopener" href="https://guxtav0.github.io/previa-dossie-leonida/platina.html?v=8">Guia e checklist ↗</a>':'')
-  list.replaceChildren()
-  if(!pins.length)list.textContent='Nenhum ponto aqui. Experimente outro filtro.'
-  const coords=new Set()
-  pins.forEach(p=>{
-   const video=videoIds.includes(p.id),icon=flags[p.id+'done']?'✓':video?'▶':p.icon
-   const b=document.createElement('button')
-   b.innerHTML='<i>'+icon+'</i><span>'+esc(p.title)+'<small>'+esc(p.region)+'</small></span>';b.onclick=()=>detail(p);list.append(b)
-   const xy=pos(p)
-   if(coords.has(xy.join()))return
-   coords.add(xy.join())
-   L.marker(xy,{title:p.title,zIndexOffset:video?2000:0,icon:L.divIcon({className:'dot '+(video?'movie':''),html:icon,iconSize:[30,30]})}).addTo(group).on('click',()=>detail(p))
-  })
-  if(fit&&pins.length)m.fitBounds(pins.map(pos),{animate:false,padding:[33,32],maxZoom:0})
- }
- root.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{
-  const [k,t,i]=layers.find(a=>a[0]===b.dataset.layer)
-  if(!permits(i))return popup('<h2>'+t+'</h2><p>Incluído em '+products[i][1]+'.</p>'+(demo?'<p>Teste a liberação sem fazer uma compra.</p><button class="cta" id="try">Simular acesso →</button>':btn('products','Ver produtos','cta'))),demo&&(dialog.querySelector('#try').onclick=()=>{simulate(i);category=k;show('map')})
-  category=k;search.value='';draw()
- })
- search.oninput=()=>draw()
- if(!permits(layers.find(a=>a[0]===category)?.[2]))category='all'
- m.fitBounds(bounds);draw()
-}
-
-
-
+function openAtlas(){}
+window.addEventListener('message',e=>{
+ const frame=document.querySelector('#original')
+ if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin)return
+ const {action,i}=e.data||{}
+ if(!Number.isInteger(i)||!products[i])return
+ if(action==='video'&&i<3&&owned.has('dossie'))return play(i)
+ if(action!=='locked'||permits(i))return
+ popup('<h2>🔒 '+products[i][1]+'</h2><p>Este produto ainda não foi liberado na sua conta.</p>'+(demo?'<p>Teste o acesso sem fazer uma compra.</p><button class="cta" id="try">Simular acesso →</button>':checkout(i,owned)?btn('buy'+i,'Comprar na Cakto →','cta'):btn('products','Ver produtos','cta')))
+ if(demo)dialog.querySelector('#try').onclick=()=>{owned.add(products[i][0]);profileIndex=owned.size===4?4:owned.size===2?i:5;category=['all','taticas','cofres','platina'][i];show('map')}
+})
 function home(){
 let i=resume?.clip??0,t=resume?.seconds||0
 const feed=news.map(n=>{
@@ -146,6 +110,7 @@ dialog.onclose=()=>{v.pause();save();dialog.onclose=null;dialog.innerHTML='';if(
 document.addEventListener('click',async e=>{
 const k=e.target.closest('[data-do]')?.dataset.do;if(!k)return
 const i=Number(k.slice(-1))
+if(k==='expandMap'){const on=main.querySelector('.atlas').classList.toggle('fullmap');e.target.textContent=on?'Voltar ↙':'Tela cheia ↗';return}
 if(k==='close')return dialog.close()
 if(k==='logout'){await writing;gate();return}
 if(k==='refresh')return load()

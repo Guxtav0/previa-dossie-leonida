@@ -187,6 +187,20 @@ details{interpolate-size:allow-keywords}
   body{--map-ocean:#2f90b0;--green:#59eda9;--cyan:#5ae6c5;display:flex;height:100dvh;overflow:hidden}aside{width:min(342px,92vw);flex:none;display:flex;flex-direction:column;background:#0c1119;border-right:1px solid var(--border);z-index:50}header{padding:15px;display:grid;gap:10px;border-bottom:1px solid var(--border)}header .row button{flex:1;font-size:13px;padding:8px 3px}header .row button.close{flex:none;width:32px;font-size:20px;padding:0;border:none}header input{width:100%;padding:12px}.body{display:flex;min-height:0;flex:1}#scroll{overflow:auto;flex:1;scrollbar-width:thin;padding:5px 12px 35px;scrollbar-color:#333e50 transparent}summary{font-size:12px;color:#b7c1cf;text-transform:uppercase;letter-spacing:.6px}details{margin-bottom:7px}details>button,#results button{width:100%;text-align:left;border:0;padding:9px 4px;color:#c7d1df}details>button[aria-pressed=false]{opacity:.5}details>button[aria-pressed=true]{background:none}details>button:hover{background:#212b37!important}details span{flex:1}details i{font-style:normal;font-size:17px;width:24px;text-align:center}details small{font-variant-numeric:tabular-nums}.eye{float:right;padding:0 4px;border:0;color:var(--mint)}select{width:100%;margin:4px 0}.map-stage{flex:1;min-width:0}#hd-tiles-layer{width:100%;height:100%;overflow:hidden;z-index:1}.hd-tile{transition:none}.map-pin{padding:0;transition:none}.zoom-controls{position:absolute;bottom:22px;right:14px;display:grid;gap:5px;z-index:39}.zoom-controls button,#openMenu{font-size:20px;width:42px;height:42px;padding:0;box-shadow:0 2px 6px #0004}#openMenu{position:fixed;top:14px;left:12px;z-index:46}#card{position:absolute;bottom:18px;left:14px;max-height:45%;overflow:auto;width:min(340px,calc(100% - 84px));padding:15px;background:#0c1119f7;border-radius:14px;box-shadow:0 8px 24px #0005;z-index:40;cursor:auto;touch-action:pan-y;user-select:text}#card h3{margin:6px 0}#card p{color:#ffd390;font-size:13px}ol{padding-left:19px}#card button{padding:7px 10px}#card li{margin-bottom:4px}#card a{display:block;margin-top:9px}#results{margin-top:12px}#results button{border-bottom:1px solid var(--border)}#results small{display:block}#coord-hud{display:block;padding:10px 0}#back{color:#ffaecc}#results button:focus{background:#24303b}@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;box-shadow:6px 0 25px #0005}#card{font-size:13px;max-height:41%}header{padding:12px}#card .row{flex-wrap:wrap}}@media(max-height:520px){aside{overflow:auto}.body{min-height:300px}}
 
 #scroll{padding:5px 17px 24px}#visibility,.eye{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--mint)}#visibility{background:#102623;border:1px solid #27504a;font-weight:650;min-height:43px}#visibility:hover{background:#173b34}.eye{width:36px;height:36px;margin:-9px -6px 0 0}.eye.off{color:#929eb0}details>button.row{padding:11px 6px}details>button[aria-pressed=true] small{color:#bfd3df}details>button[aria-pressed=false]{opacity:.6}details{border-bottom:1px solid var(--border);padding-bottom:7px}summary{letter-spacing:1px}svg{flex:none;pointer-events:none}#results{margin-top:7px}#results button{padding:12px 5px}
+.member #switch button{white-space:normal;line-height:1.2;padding:6px;font-size:13px}
+.member #switch button[aria-pressed=true]{border-color:#ff75ae;color:#fff;background:#431f36}
+.member #menu header{gap:7px;padding:12px;max-height:60dvh}
+.member #openMenu{width:auto;padding:0 13px;font-size:14px}
+.member #tools,.member #card .actions{display:flex;gap:5px;flex-wrap:wrap}
+.member #tools button,.member #card .actions button{font-size:12px;padding:7px;flex:1}
+.member button[aria-pressed=true],.member #card .playclip{background:#ffd070;color:#15121e;font-weight:bold}
+.member #card .playclip{width:100%;padding:10px}
+.member #card{max-height:80dvh;overflow:auto}
+.member #card a[href*="platina"]{display:none}
+.member #card.pro a[href*="platina"]{display:block}
+.member #groups .empty{padding:15px;color:#ccd4df}
+.member #switch{order:-1}
+.member #menu header>.row:first-child{order:-2}
 </style><title>Mapa interativo • Dossiê Leônida</title><body>
 <aside id=menu><header><div class="row spread"><small>MAPA INTERATIVO • GTA 6</small><button class=close aria-label="Fechar menu" onclick="panel(false)">×</button></div>
 <div class="row spread"><a id=back href="platina.html">Abrir checklist completo ↗</a></div>
@@ -779,14 +793,50 @@ function showAtlas(visible){
 
 const extra=['platina',...Object.keys(EXTRA_LAYERS)];
 let guide=false,kind=src?.startsWith('t')?'t':'c',origin=routes[src]?src:'';
-const allowed=()=>guide&&atlas[routes[origin]]?[routes[origin]]:guide?(origin==='c34'?[...extra,'arsenal']:extra):['garagem','arsenal','easter'];
+const member=params.has('membro'),rights=member?params.get('membro').split(',').map(Number).filter(n=>[0,1,2,3].includes(n)):[0,3]
+const names=['Dossiê Leônida','Táticas de Infiltração e Fuga','Rotas de Cofres e Dinheiro Rápido','Guia da Platina']
+const sections=['dl','tf','rc','gp'],videos=['a02','a05','a06']
+let current=rights.includes(+params.get('aba'))?+params.get('aba'):rights[0]
+const catsByProduct=[['garagem','arsenal','easter'],['taticas'],['cofres']]
+const flags=JSON.parse(localStorage.getItem('map-v1-'+(params.get('perfil')||'1'))||'{}')
+let subset=''
+function fire(action,i){parent.postMessage({action,i},location.origin)}
+function choose(i){
+ if(!rights.includes(i))return fire('locked',i)
+ current=i;subset='';kind='c';mode(i===3);$('scroll').scrollTop=0
+}
+function flag(id,f){
+ flags[id+f]=!flags[id+f]
+ localStorage.setItem('map-v1-'+(params.get('perfil')||'1'),JSON.stringify(flags))
+ paint()
+}
+function inSubset(p){return !subset||(subset==='video'?videos.includes(p.id):flags[p.id+subset])}
+function filterPins(f){subset=subset===f?'':f;enabled=new Set(allowed());searchMap();fitFullMap()}
+function memberTabs(){
+ sections.forEach((id,i)=>$(id).setAttribute('aria-pressed',current===i))
+ $('back').parentElement.hidden=!guide
+ $('tools').innerHTML=guide?'':[['video','▶ Vídeos'],['fav','★ Favoritos'],['done','✓ Encontrados']].filter(([k])=>k!=='video'||!current).map(([k,t])=>'<button aria-pressed="'+(k===subset)+'" onclick="filterPins(\''+k+'\')">'+t+'</button>').join('')
+}
+if(member){
+ document.body.classList.add('member')
+ $('switch').innerHTML=[0,3,1,2].map(i=>'<button id="'+sections[i]+'" onclick="choose('+i+')" data-product="'+i+'">'+(rights.includes(i)?'':'🔒 ')+names[i]+'</button>').join('')
+ $('switch').insertAdjacentHTML('afterend','<div id="tools"></div>')
+ $('openMenu').textContent='☰ Produtos'
+ Object.assign(cats,{taticas:['◆',names[1],'#43d5a2'],cofres:['◆',names[2],'#ff8748']})
+ for(const [id,cat,title] of [['p09','taticas','Fuga pelos trilhos'],['g03','taticas','Entrada na Hog Stars Garage'],['p04','cofres','Cofre do Kingpin Bowling'],['p11','cofres','Yasmani e os grandes bancos']]){
+  pool.push({...pool.find(p=>p.id===id),id:cat+id,cat,title})
+ }
+ document.querySelectorAll('a[href*="platina.html"]').forEach(a=>a.target='_blank')
+}
+
+const allowed=()=>member&&!guide?(catsByProduct[current]||[]):guide&&atlas[routes[origin]]?[routes[origin]]:guide?(origin==='c34'?[...extra,'arsenal']:extra):['garagem','arsenal','easter'];
 const matchesRoute=(p,r)=>r===p.id||r===p.cat;
 const related=p=>Object.keys(routes).filter(k=>matchesRoute(p,routes[k])).map(k=>rows[k][1]);
 const refer=p=>!guide?"":matchesRoute(p,routes[origin])?origin:Object.keys(routes).find(k=>matchesRoute(p,routes[k]))||'';
 const progress=()=>JSON.parse(localStorage.getItem('dossie_leonida_platina_v1')||'{}');
 function mode(v){
- guide=v;origin='';enabled=new Set(allowed());$('groups').replaceChildren();$('q').value='';
- history.replaceState(null,'',location.pathname+(v?'?guia=1':''));
+ if(member&&v&&!rights.includes(3))return;guide=v;origin='';enabled=new Set(allowed());$('groups').replaceChildren();$('q').value='';
+ if(!member)history.replaceState(null,'',location.pathname+(v?'?guia=1':''));
  searchMap();fitFullMap()
 }
 function sectionMode(v){kind=v;mode(true)}
@@ -796,7 +846,7 @@ function syncTabs(){
  $('back').textContent=origin?'‹ Voltar ao guia':'Abrir checklist completo ↗';
  $('q').placeholder=guide?'Buscar no guia ou no mapa':'Buscar locais ou categorias'
 }
-function locate(id){history.replaceState(null,"","?grupo="+routes[id]+"&origem="+id);
+function locate(id){if(!member)history.replaceState(null,"","?grupo="+routes[id]+"&origem="+id);
  origin=id;const r=routes[id],p=pool.find(p=>p.id===r);
  $('q').value='';enabled=new Set([p?p.cat:r]);focusOnly=p?p.id:'';selectedId='';
  if(p)pick(r);else if(atlas[r]&&atlas[r][3].length===1){pick("ref"+r+atlas[r][3][0][0])}else{if(mobile())panel(false);paint();fitFullMap()}
@@ -836,23 +886,33 @@ function pick(id){
 }
 function paint(){
  const term=norm($('q').value.trim());
- const scope=term&&guide?[...extra,...Object.keys(atlas)]:allowed();const visible=pool.filter(p=>scope.includes(p.cat)).filter(p=>term?norm([p.title,...(guide?related(p):[]),cats[p.cat][1],p.region,p.steps.join(' ')].join(' ')).includes(term):enabled.has(p.cat)&&(!focusOnly||focusOnly===p.id));
+ const scope=term&&guide?[...extra,...Object.keys(atlas)]:allowed();const visible=pool.filter(p=>scope.includes(p.cat)&&(!member||inSubset(p))).filter(p=>term?norm([p.title,...(guide?related(p):[]),cats[p.cat][1],p.region,p.steps.join(' ')].join(' ')).includes(term):enabled.has(p.cat)&&(!focusOnly||focusOnly===p.id));
  $('visibility').innerHTML=eye(visible.length>0)+(visible.length?'Ocultar tudo':'Mostrar tudo');
  const collapsed=[...$('groups').children].map(d=>!d.open);
- syncTabs();showAtlas(visible);$('groups').hidden=!!term&&!guide;$('results').hidden=!term;
- $('groups').innerHTML=guide?tasks(term):sets.map(([title,icon,...group],i)=>`<details ${collapsed[i]?'':'open'}><summary><button class="eye ${group.some(k=>enabled.has(k))?"":"off"}" title="${group.some(k=>enabled.has(k))?"Ocultar":"Mostrar"} ${title}" aria-label="Alternar ${title}" onclick="event.preventDefault();flip(['${group.join("','")}'])">${eye(group.some(k=>enabled.has(k)))}</button>${title}</summary>`+group.map(k=>{
- return pool.filter(p=>p.cat===k).map(p=>`<button class=row onclick="showItem('${p.id}')"><i>${p.icon}</i><span>${p.title}</span></button>`).join("")
+ syncTabs();if(member)memberTabs();showAtlas(visible);$('groups').hidden=!!term&&!guide;$('results').hidden=!term;
+ $('groups').innerHTML=guide?tasks(term):(member&&current?[[names[current],'',...allowed()]]:sets).map(([title,icon,...group],i)=>`<details ${collapsed[i]?'':'open'}><summary><button class="eye ${group.some(k=>enabled.has(k))?"":"off"}" title="${group.some(k=>enabled.has(k))?"Ocultar":"Mostrar"} ${title}" aria-label="Alternar ${title}" onclick="event.preventDefault();flip(['${group.join("','")}'])">${eye(group.some(k=>enabled.has(k)))}</button>${title}</summary>`+group.map(k=>{
+ return pool.filter(p=>p.cat===k&&(!member||inSubset(p))).map(p=>`<button class=row onclick="showItem('${p.id}')"><i>${p.icon}</i><span>${p.title}</span></button>`).join("")
  }).join('')+'</details>').join('');
  $('results').innerHTML=!term?'':(visible.map(p=>`<button onclick="pick('${p.id}')">${nameOf(p)}<small>${p.region} · ${p.chap?"Cap. "+p.chap+"+":labels[refer(p)]==='Ver região aproximada'?'Área aproximada':'Referência'}</small></button>`).join('')||'<p>Nenhum local com estes filtros.</p>');
+ if(member&&!guide&&!term&&!$('groups').querySelector('button.row'))$('groups').innerHTML='<div class="empty">Nenhum ponto neste filtro. Toque no filtro novamente para voltar.</div>'
  const p=visible.find(p=>p.id===selectedId);
  $('card').hidden=!p;
  if(p)$('card').innerHTML=`<div class="row spread"><small>${p.chap?"Cap. "+p.chap+"+":labels[refer(p)]==="Ver regi?o aproximada"?"?rea aproximada":"Mapa"} · ${p.region}</small><button onclick="selectedId='';paint()" aria-label="Fechar ficha">×</button></div><h3>${nameOf(p)}</h3><p>${p.alert||''}</p><ol>${p.steps.map(x=>'<li>'+x+'</li>').join('')}</ol><div class=row><button onclick="centerOnWorld(${p.wx},${p.wy},4.2)">Rua</button></div><a href="platina.html#${refer(p)}">‹ Voltar ao guia</a>`;
  pinsLayer.innerHTML=visible.map(p=>{const {u,v}=worldToUV(p.wx,p.wy);return `<button class="map-pin ${p.id===selectedId?'is-selected':''}" title="${nameOf(p)}" style="background:${cats[p.cat][2]}" data-u="${u}" data-v="${v}" onclick="pick('${p.id}')">${p.icon}</button>`}).join('');
+ if(member){
+ for(const a of document.querySelectorAll('a[href*="platina.html"]')){a.target='_blank';a.rel='noopener';a.href=new URL('platina.html'+a.hash,'https://guxtav0.github.io/previa-dossie-leonida/')}
+ if(p){
+ $('card').classList.toggle('pro',guide)
+ const i=videos.indexOf(p.id)
+ if(i>=0&&rights.includes(0))$('card').querySelector('h3').insertAdjacentHTML('afterend',`<button class="playclip" onclick="fire('video',${i})">▶ Assistir à rota</button>`)
+ $('card').insertAdjacentHTML('beforeend',`<div class="actions"><button aria-pressed="${!!flags[p.id+'fav']}" onclick="flag('${p.id}','fav')">★ Favorito</button><button aria-pressed="${!!flags[p.id+'done']}" onclick="flag('${p.id}','done')">✓ Encontrado</button></div>`)
+ }}
  positionPinsOnScreen()
 }
 
-guide=!!(routes[src]||target?.startsWith('p')||(extra.includes(layer)||!!atlas[layer])||params.has('guia'));enabled=new Set(allowed());if(mobile())panel(false);
+if(member){choose(current)}else{guide=!!(routes[src]||target?.startsWith('p')||(extra.includes(layer)||!!atlas[layer])||params.has('guia'));enabled=new Set(allowed());if(mobile())panel(false);
 if(atlas[layer]&&!origin)origin=Object.keys(routes).find(k=>routes[k]===layer);if(keys.includes(layer))enabled=new Set([layer]);
 const point=pool.find(p=>p.id===target)||(atlas[layer]?.[3]?.length===1?pool.find(p=>p.cat===layer):null);
 if(point){enabled=new Set([point.cat]);focusOnly=point.id;pick(point.id)}else{paint();fitFullMap()}
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){selectedId='';paint();if(mobile())panel(false)}})</script></body></html>
