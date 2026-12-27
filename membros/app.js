@@ -32,25 +32,15 @@ document.addEventListener('submit',e=>{
  if(e.target.dataset.mode==='login')show('home')
  else popup('<p>Esta demonstração não altera contas nem envia e-mails.</p>')
 })
-function load(){show('home')}
-const demo=true
+function load(){owned=new Set([products[0][0]]);category='all';show('home')}
 let mapView,category='all'
 const permits=i=>owned.has(products[i][0])
 const mapHero=()=>owned.size?`<button class="explore" data-do="map"><small>DOSSIÊ LEÔNIDA &nbsp; / &nbsp; 97 LOCAIS NO MAPA INTERATIVO</small><strong>Explore Leônida</strong><span>Abrir mapa ↗</span></button>`:''
-const simulation=()=>demo?`<label class="simulate">SIMULAR ACESSO <select id="access" aria-label="Simular acesso">${['Entrada','Entrada + Infiltração','Entrada + Cofres','Entrada + PRO','Tudo liberado',...(profileIndex===5?['Personalizado']:[])].map((t,i)=>'<option value="'+i+'" '+(profileIndex===i?'selected':'')+'>'+t+'</option>').join('')}</select></label>`:''
-let profileIndex=0
-function simulate(n){
- profileIndex=n
- owned=new Set((n===4?[0,1,2,3]:[0,n]).map(i=>products[i][0]))
- category='all'
-}
-document.addEventListener('change',e=>{if(demo&&e.target.id==='access'){simulate(+e.target.value);show(page)}})
 function atlasPage(){
  const rights=products.map(([key],i)=>owned.has(key)?i:-1).filter(i=>i>=0)
  if(!rights.length)return btn('products','Ver produtos','cta')
  const i=['all','taticas','cofres','platina'].indexOf(category)
- const url=demo?'../index.html':'mapa.html'
- return `<section class="atlas"><div class="maphead">${simulation()}<button class="pill" data-do="expandMap">Tela cheia ↗</button></div><iframe title="Mapa interativo de Leônida" id="original" src="${url}?guia=1&membro=${rights.join(',')}&aba=${i}&perfil=${encodeURIComponent(person.id)}&v=43"></iframe></section>`
+ return `<section class="atlas"><div class="maphead"><button class="pill" data-do="expandMap">Tela cheia ↗</button></div><iframe title="Mapa interativo de Leônida" id="original" src="../index.html?guia=1&membro=${rights.join(',')}&aba=${i}&perfil=${encodeURIComponent(person.id)}&v=44"></iframe></section>`
 }
 function openAtlas(){}
 window.addEventListener('message',e=>{
@@ -60,8 +50,9 @@ window.addEventListener('message',e=>{
  if(action==='home')return show('home')
  if(!Number.isInteger(i)||!products[i])return
  if(action!=='locked'||permits(i))return
- popup('<h2>🔒 '+products[i][1]+'</h2><p>Este produto ainda não foi liberado na sua conta.</p>'+(demo?'<p>Teste o acesso sem fazer uma compra.</p><button class="cta" id="try">Simular acesso →</button>':checkout(i,owned)?btn('buy'+i,'Comprar na Cakto →','cta'):btn('products','Ver produtos','cta')))
- if(demo)dialog.querySelector('#try').onclick=()=>{owned.add(products[i][0]);profileIndex=owned.size===4?4:owned.size===2?i:5;category=['all','taticas','cofres','platina'][i];show('map')}
+ const url=checkout(i,owned)
+ if(!url)return show('products')
+ if(!window.open(url,'_blank','noopener'))location.href=url
 })
 function home(){
 const feed=news.map(n=>{
@@ -79,7 +70,7 @@ return 'https://pay.cakto.com.br/'+products[i][2]
 }
 function catalog(){return '<h2>Meus <em>produtos</em></h2><div class="grid">'+[0,3,1,2].map(i=>{const [id,label,slug]=products[i];
 const ok=owned.has(id),risk=!checkout(i,owned)
-return `<div class="panel"><img class="cover" alt="" src="produto${i+1}.png"><small class="${ok?'good':''}">${ok?'✓ Liberado':'Disponível para compra'}</small><h3>${label}</h3>${ok?btn('product'+i,'Acessar →','cta'):risk?'<p>O checkout principal pode repetir um extra seu. Aguardando oferta individual.</p>':btn('buy'+i,'Simular acesso →','cta')}</div>`
+return `<div class="panel"><img class="cover" alt="" src="produto${i+1}.png"><small class="${ok?'good':''}">${ok?'✓ Liberado':'Disponível para compra'}</small><h3>${label}</h3>${ok?btn('product'+i,'Acessar →','cta'):risk?'<p>O checkout principal pode repetir um extra seu. Aguardando oferta individual.</p>':btn('buy'+i,'Comprar na Cakto →','cta')}</div>`
 }).join('')+'</div>'}
 function show(id){
 mapView?.remove();mapView=null;page=id;dialog.close()
@@ -95,10 +86,9 @@ if(k==='expandMap'){const on=main.querySelector('.atlas').classList.toggle('full
 if(k==='close')return dialog.close()
 if(k==='logout'){gate();return}
 if(k==='refresh')return load()
-if(/^buy[0-3]$/.test(k)){simulate(i);category=['all','taticas','cofres','platina'][i];return show('map');
-}
+if(/^buy[0-3]$/.test(k)){const url=checkout(i,owned);if(!url)return show('products');if(!window.open(url,'_blank','noopener'))location.href=url;return}
 if(titles[k])return gate(k)
-if(/^product[0-3]$/.test(k)&&owned.has(products[i][0])){
+if(/^product[0-3]$/.test(k)){if(!owned.has(products[i][0]))return
 if(i){category=['all','taticas','cofres','platina'][i];return show('map')}
 let url='https://guxtav0.github.io/previa-dossie-leonida/'
 return popup('<h2>'+products[i][1]+'</h2>'+(i===0?btn('map','Abrir mapa','cta')+'<p><a href="https://aluno.cakto.com.br/" target="_blank" rel="noopener">Todas as aulas na Cakto ↗</a></p>':i===3?`<p><a href="${url}?guia=1&v=8" target="_blank" rel="noopener">Abrir mapa ↗</a></p><a href="${url}platina.html?v=8" target="_blank" rel="noopener">Guia da Platina ↗</a>`:'<p>Abra a biblioteca da Cakto com o e-mail da compra e escolha este produto.</p><a href="https://aluno.cakto.com.br/" target="_blank" rel="noopener">Ir à Cakto ↗</a>'))
@@ -106,5 +96,5 @@ return popup('<h2>'+products[i][1]+'</h2>'+(i===0?btn('map','Abrir mapa','cta')+
 if(k==='map')category='all';show(k)
 })
 person={id:1,email:'demo@example.com'}
-simulate(0)
+owned=new Set([products[0][0]])
 news=[{"title": "GTA VI ganha \u00e1lbum com 51 faixas do Justice", "body": "A m\u00fasica que acompanha Jason e Lucia em Le\u00f4nida j\u00e1 pode ir com voc\u00ea pra rua. A Rockstar anunciou o lan\u00e7amento em 11 de dezembro.\n\nSe voc\u00ea reconheceu a voz de Michael McDonald logo na abertura do jogo, a faixa que procura \u00e9 \u201cStarting from Zero\u201d. J\u00e1 \u201cThe Night\u2019s Coming\u201d traz Djo numa colabora\u00e7\u00e3o com a dupla francesa.\n\nO \u00e1lbum Grand Theft Auto VI: Original Score re\u00fane as composi\u00e7\u00f5es instrumentais do Justice e as m\u00fasicas com convidados. Pra ouvir sem entregar detalhes da hist\u00f3ria, uma boa pedida \u00e9 come\u00e7ar pela abertura e deixar as faixas dos cap\u00edtulos finais pra depois.\n\nAl\u00e9m da vers\u00e3o digital, o disco ganhou edi\u00e7\u00f5es em CD e vinil.", "published_at": "2026-12-26 21:22:21.331638+00"}, {"title": "Quem paga o aluguel de Jason?", "body": "Nas Leonida Keys, Jason mora de gra\u00e7a. O favor de Brian Heder vem com uma condi\u00e7\u00e3o.\n\nA Rockstar conta que Brian, veterano do contrabando na regi\u00e3o, cede uma de suas propriedades a Jason. Em troca, ele espera ajuda nas cobran\u00e7as locais e uma visita de vez em quando para provar a sangria de Lori.\n\nEsse detalhe d\u00e1 outra cara \u00e0s imagens das ilhas. Na pr\u00f3xima vez que assistir ao trailer, repare em quem aparece perto dos barcos e dos galp\u00f5es. Vale comparar essas cenas com as fotos de Brian na p\u00e1gina oficial de GTA VI.\n\nA pergunta que fica \u00e9 at\u00e9 onde vai a liberdade de Jason quando o dono da casa tamb\u00e9m \u00e9 quem cobra os favores.", "published_at": "2026-12-26 21:21:37.134609+00"}];gate()

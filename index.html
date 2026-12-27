@@ -866,7 +866,7 @@ function showAtlas(visible){
 
 const extra=['platina',...Object.keys(EXTRA_LAYERS)];
 let guide=false,kind=src?.startsWith('t')?'t':'c',origin=routes[src]?src:'';
-const member=params.has('membro'),rights=member?params.get('membro').split(',').map(Number).filter(n=>[0,1,2,3].includes(n)):[0,3]
+const member=params.has('membro'),rights=member?params.get('membro').split(',').filter(s=>/^[0-3]$/.test(s)).map(Number):[0,3]
 const names=['Dossiê Leônida','Táticas de Infiltração e Fuga','Rotas de Cofres e Dinheiro Rápido','Guia da Platina']
 const sections=['dl','tf','rc','gp']
 let current=rights.includes(+params.get('aba'))?+params.get('aba'):rights[0]
@@ -913,7 +913,7 @@ function mode(v){
  if(!member)history.replaceState(null,'',location.pathname+(v?'?guia=1':''));
  searchMap();fitFullMap()
 }
-function sectionMode(v){kind=v;mode(true)}
+function sectionMode(v){if(member&&!rights.includes(3))return;kind=v;mode(true)}
 function syncTabs(){
  for(const [id,on] of Object.entries({dl:!guide,gp:guide,goals:kind==='c',cups:kind==='t'}))$(id).setAttribute('aria-pressed',on);
  $('guideNav').hidden=!guide;$('back').href='platina.html#'+(origin||(guide&&kind==='t'?'t10':''));
@@ -982,7 +982,7 @@ function paint(){
  positionPinsOnScreen()
 }
 
-if(member){choose(current)}else{guide=!!(routes[src]||target?.startsWith('p')||(extra.includes(layer)||!!atlas[layer])||params.has('guia'));enabled=new Set(allowed());if(mobile())panel(false);
+if(member){if(current!==undefined){choose(current)}else{enabled=new Set();paint();fitFullMap()}}else{guide=!!(routes[src]||target?.startsWith('p')||(extra.includes(layer)||!!atlas[layer])||params.has('guia'));enabled=new Set(allowed());if(mobile())panel(false);
 if(atlas[layer]&&!origin)origin=Object.keys(routes).find(k=>routes[k]===layer);if(keys.includes(layer))enabled=new Set([layer]);
 const point=pool.find(p=>p.id===target)||(atlas[layer]?.[3]?.length===1?pool.find(p=>p.cat===layer):null);
 if(point){enabled=new Set([point.cat]);focusOnly=point.id;pick(point.id)}else{paint();fitFullMap()}
