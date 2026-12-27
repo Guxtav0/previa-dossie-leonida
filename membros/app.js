@@ -56,14 +56,14 @@ function atlasPage(){
 function openAtlas(){
  const root=main.querySelector('.atlas'),world=root.querySelector('#world'),list=root.querySelector('#spots'),search=root.querySelector('input')
  const key='map-v1-'+person.id,flags=JSON.parse(localStorage.getItem(key)||'{}')
- const bounds=[[-2816,0],[0,2304]],m=mapView=L.map(world,{crs:L.CRS.Simple,minZoom:-4,maxZoom:3,zoomSnap:.1,zoomDelta:.65,attributionControl:false,maxBounds:[[-3400,-1100],[550,3400]],maxBoundsViscosity:.9})
+ const bounds=[[-2816,0],[0,2304]],m=mapView=L.map(world,{crs:L.CRS.Simple,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,minZoom:-4,maxZoom:3,zoomSnap:.1,zoomDelta:.65,attributionControl:false,maxBounds:[[-3400,-1100],[550,3400]],maxBoundsViscosity:.9})
  L.imageOverlay('atlas.webp',bounds).addTo(m)
  const group=L.layerGroup().addTo(m)
  const pos=p=>[(p.wy-12288)/8,(p.wx+12288)/8]
  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const visible=allPins.filter(p=>permits(layers.find(a=>a[0]===p.cat)?.[2]))
  function detail(p){
-  m.setView(pos(p),Math.max(m.getZoom(),0))
+  m.setView(pos(p),Math.max(m.getZoom(),0),{animate:false})
   const idx=videoIds.indexOf(p.id)
   popup(`<div class="pininfo"><small>${esc(p.region)}</small><h2>${esc(p.title)}</h2>${idx>=0?btn('clip'+idx,'▶ Assistir à rota','cta'):''}<ol>${p.steps.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><p>${esc(p.alert||'')}</p><div class="filters">${[['fav','★ Favorito'],['done','✓ Encontrado']].map(([f,t])=>'<button aria-pressed="'+!!flags[p.id+f]+'" data-flag="'+f+'">'+t+'</button>').join('')}</div></div>`)
   dialog.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{let k=p.id+b.dataset.flag;flags[k]=!flags[k];localStorage.setItem(key,JSON.stringify(flags));b.setAttribute('aria-pressed',flags[k]);draw(false)})
@@ -86,7 +86,7 @@ function openAtlas(){
    coords.add(xy.join())
    L.marker(xy,{title:p.title,zIndexOffset:video?2000:0,icon:L.divIcon({className:'dot '+(video?'movie':''),html:icon,iconSize:[30,30]})}).addTo(group).on('click',()=>detail(p))
   })
-  if(fit&&pins.length)m.fitBounds(pins.map(pos),{padding:[33,32],maxZoom:0})
+  if(fit&&pins.length)m.fitBounds(pins.map(pos),{animate:false,padding:[33,32],maxZoom:0})
  }
  root.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{
   const [k,t,i]=layers.find(a=>a[0]===b.dataset.layer)
@@ -97,6 +97,7 @@ function openAtlas(){
  if(!permits(layers.find(a=>a[0]===category)?.[2]))category='all'
  m.fitBounds(bounds);draw()
 }
+
 
 
 function home(){
