@@ -1,4 +1,4 @@
-﻿const db={from:()=>({upsert:async r=>{localStorage.qa=JSON.stringify(r);return {}}})};const main=document.querySelector('main'),dialog=document.querySelector('dialog'),brand='<div class="brand"><img src="dossie.svg" alt=""><b>Dossiê<br><em>Leônida</em></b></div>'
+const db={from:()=>({upsert:async r=>{localStorage.qa=JSON.stringify(r);return {}}})};const main=document.querySelector('main'),dialog=document.querySelector('dialog'),brand='<div class="brand"><img src="dossie.svg" alt=""><b>Dossiê<br><em>Leônida</em></b></div>'
 const products=[['dossie','Dossiê Leônida','77acprk_1476974'],['taticas','Táticas de Infiltração e Fuga','x2vv8y8_1479424'],['cofres','Rotas de Cofres & Dinheiro Rápido','pa5e6r3_1477746'],['platina_mapa','Guia da Platina + Mapa Interativo','itwhxia_1496428']]
 const clips=[['Viceport • Contêiner no porto','viceport',10.6],['Riquezas Keys • Fuzil KZ-59','rota0',9],['Iate em alto-mar','rota2',8]]
 let owned=new Set(),resume=null,news=[],page='home',person,writing=Promise.resolve(),recovery=false
@@ -49,9 +49,9 @@ function checkout(i,access){
 if(!products[i]||access.has(products[i][0])||(i===0&&access.size>0))return null
 return 'https://pay.cakto.com.br/'+products[i][2]
 }
-function catalog(){return '<h2>Meus <em>produtos</em></h2><div class="grid">'+products.map(([id,label,slug],i)=>{
+function catalog(){return '<h2>Meus <em>produtos</em></h2><div class="grid">'+[0,3,1,2].map(i=>{const [id,label,slug]=products[i];
 const ok=owned.has(id),risk=!checkout(i,owned)
-return `<div class="panel"><img class="cover" alt="" src="capa${i+1}.jpg"><small class="${ok?'good':''}">${ok?'✓ Liberado':'Disponível para compra'}</small><h3>${label}</h3>${ok?btn('product'+i,'Acessar →','cta'):risk?'<p>O checkout principal pode repetir um extra seu. Aguardando oferta individual.</p>':btn('buy'+i,'Comprar na Cakto →','cta')}</div>`
+return `<div class="panel"><img class="cover" alt="" src="produto${i+1}.png"><small class="${ok?'good':''}">${ok?'✓ Liberado':'Disponível para compra'}</small><h3>${label}</h3>${ok?btn('product'+i,'Acessar →','cta'):risk?'<p>O checkout principal pode repetir um extra seu. Aguardando oferta individual.</p>':btn('buy'+i,'Comprar na Cakto →','cta')}</div>`
 }).join('')+'</div>'}
 function show(id){
 page=id;dialog.close()
