@@ -1,0 +1,18 @@
+﻿.explore{display:flex;flex-direction:column;align-items:start;gap:10px;background:linear-gradient(90deg,#100e20 2%,#151126dc 38%,#18162520),url(atlas.webp) center 62%/cover;width:100%;border:1px solid #ffffff24;border-radius:20px;padding:clamp(18px,4vw,34px);margin:18px 0 26px;text-align:left}
+.explore strong{font-size:clamp(35px,6vw,60px);font-family:display,Impact,sans-serif;text-transform:uppercase;line-height:1}
+.explore span,.filters button[aria-pressed=true]{background:linear-gradient(110deg,#ff69ae,#ffd265);color:#140e1c;font-weight:800}
+.explore span,.filters button,.simulate select{padding:10px 15px;border-radius:30px;font-size:14px}
+.filters,.maphead,.simulate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.maphead{justify-content:space-between}.maphead h2{margin:0}.simulate{margin:0;font-size:11px;letter-spacing:1px;color:#ffd473}
+.filters button,.simulate select{background:#212233;border:1px solid #ffffff1f;color:white}
+.atlasgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-radius:18px;overflow:hidden;background:#171825;border:1px solid #ffffff26}
+#world,.atlas aside{height:clamp(425px,63vh,730px)}#world{background:#102937;isolation:isolate}
+.atlas aside{display:flex;flex-direction:column;padding:15px;min-width:0}
+#spots{overflow:auto;scrollbar-width:thin}#count,#spots small,.pininfo small{font:13px/1.4 system-ui;display:block;color:#bcbdd0;margin:5px 0}
+#count a{display:block;color:#ffcd60;font-weight:bold;padding:7px 0}
+#spots button{display:flex;gap:11px;border-top:1px solid #ffffff18;width:100%;text-align:left;font:600 15px/1.35 system-ui;padding:13px 2px}
+#spots button:hover,.filters button:hover{color:#ff73a9}#spots i{font-style:normal;color:#ffcd60}
+#world .dot{background:#141426;color:white;border-radius:50%;border:2px solid #ff73ac;box-shadow:0 3px 7px #0008;display:grid;place-items:center;font:700 15px system-ui}
+#world .movie{background:#ffd05c;color:#171421;border-color:white}
+.pininfo{margin-top:24px}.pininfo li{margin:9px 0;line-height:1.45}.pininfo p{color:#ffcf72}
+@media(max-width:760px){.atlasgrid{grid-template-columns:1fr}#world{height:44svh;min-height:300px}.atlas aside{height:340px}.filters button{padding:8px 10px;font-size:13px}.filters{gap:5px}.maphead{gap:14px}main nav{justify-content:space-between;gap:5px}main nav button{font-size:clamp(12px,3.6vw,16px)}}
