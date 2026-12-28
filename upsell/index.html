@@ -5,15 +5,35 @@
 <title>Guia da Platina + Mapa Interativo | Dossiê Leônida</title>
 <link rel="icon" href="../cartas/dossie.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 25% 0,#341936,transparent 60%),#080e18;min-height:100vh;text-align:center;font:16px/1.4 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:18px 16px 32px}header{display:flex;justify-content:center;align-items:center;gap:12px;color:#77efcf;font-weight:700;font-size:14px}img{width:54px}h1{font-size:clamp(29px,5vw,46px);line-height:1.05;letter-spacing:-.045em;margin:10px auto 16px}span{background:linear-gradient(100deg,#ff66bc,#ffdd60);background-clip:text;color:transparent}video{display:block;background:#080e18;width:100%;aspect-ratio:16/9;border-radius:16px;box-shadow:0 12px 40px #0005}h2{font-size:clamp(19px,3vw,25px);margin:18px 0 4px}p{color:#d4dbe5;margin:0 0 13px;font-size:15px}small{display:block;color:#bac5d6;margin-top:12px}cakto-upsell-buttons{display:flex;flex-direction:column;gap:6px;align-items:center}cakto-upsell-accept::part(button),cakto-upsell-reject::part(button){width:min(480px,89vw);border-radius:12px;white-space:normal;height:auto;padding:15px;font-size:16px;line-height:1.4;cursor:pointer}cakto-upsell-accept::part(button){background:#007762;font-weight:bold}cakto-upsell-reject::part(button){background:transparent;color:white;text-decoration:underline}
-</style></head><body><main>
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 25% 0,#341936,transparent 60%),#080e18;min-height:100vh;text-align:center;font:16px/1.4 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:18px 16px 32px}header{display:flex;justify-content:center;align-items:center;gap:12px;color:#77efcf;font-weight:700;font-size:14px}img{width:54px}h1{font-size:clamp(29px,5vw,46px);line-height:1.05;letter-spacing:-.045em;margin:10px auto 16px}span{background:linear-gradient(100deg,#ff66bc,#ffdd60);background-clip:text;color:transparent}video{display:block;background:#080e18;width:100%;aspect-ratio:16/9;border-radius:16px;box-shadow:0 12px 40px #0005}h2{font-size:clamp(19px,3vw,25px);margin:18px 0 4px}p{color:#d4dbe5;margin:0 0 13px;font-size:15px}p.checklist-note{color:#bac5d6;font-size:14px;margin:0 0 8px}small{display:block;color:#bac5d6;margin-top:12px}cakto-upsell-buttons{display:flex;flex-direction:column;gap:6px;align-items:center}cakto-upsell-accept::part(button),cakto-upsell-reject::part(button){width:min(480px,89vw);border-radius:12px;white-space:normal;height:auto;padding:15px;font-size:16px;line-height:1.4;cursor:pointer}cakto-upsell-accept::part(button){background:#007762;font-weight:bold}cakto-upsell-reject::part(button){background:transparent;color:white;text-decoration:underline}
+</style>
+<script>window.__dossieInitialSearch = window.location.search;</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1238851692043901');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'Guia da Platina', content_type: 'product', value: 29.90, currency: 'BRL' });
+</script>
+<!-- End Meta Pixel Code -->
+<script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async></script>
+</head><body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1238851692043901&ev=PageView&noscript=1" alt=""></noscript>
+<main>
 <header><img src="../cartas/dossie.svg" alt="Dossiê Leônida">✓ Compra do Dossiê confirmada</header>
 <h1>Já zerou o GTA VI? <span>Bora platinar?</span></h1>
 <video controls playsinline preload="metadata" poster="capa.jpg" src="guia.mp4" aria-label="Conheça o Guia da Platina"></video>
 <h2>Guia da Platina + Mapa Interativo</h2>
-<p>Extra opcional · Pagamento único de <b>R$ 29,90</b> · Acesso vitalício</p>
+<p class="checklist-note">Checklist completo: 35 metas dos 100% + 55 troféus (46 bronze, 6 prata, 2 ouro e 1 platina), para marcar um por um.</p>
+<p>Extra opcional · Pagamento único de <b>R$ 29,90</b> · Pix ou cartão · Acesso vitalício · Garantia de 7 dias</p>
 <div>
-  <meta charset="UTF-8">
   <cakto-upsell-buttons>
     <cakto-upsell-accept
       bg-color="#0f7865"
@@ -21,23 +41,113 @@
       upsell-accept-url="members_area"
       offer-id="itwhxia"
       offer-type="upsell"
-      upsell-reject-url="members_area"
+      upsell-reject-url="https://dossie-leonida-portal.vercel.app/"
     >
       Sim, adicionar o guia e o mapa por R$ 29,90
     </cakto-upsell-accept>
     <cakto-upsell-reject
-      upsell-reject-url="members_area"
+      upsell-reject-url="https://dossie-leonida-portal.vercel.app/"
     >
       Não, seguir para a área de membros
     </cakto-upsell-reject>
   </cakto-upsell-buttons>
 
-  
-  
-
   <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
-</div>
+  <script>
+  (function () {
+    var CHECKOUT_FALLBACK_URL = 'https://pay.cakto.com.br/itwhxia';
+    var REJECT_URL = 'https://dossie-leonida-portal.vercel.app/';
+    var TOKEN_STORAGE_KEY = 'cakto-upsell-token';
+    var TOKEN_MAX_AGE_MS = 3600000;
+    var initialSearch = window.__dossieInitialSearch || window.location.search;
 
+    function hasValidUpsellToken() {
+      try {
+        var curParams = new URLSearchParams(window.location.search);
+        if (curParams.get('upsellToken') || curParams.get('upsell_token')) {
+          return true;
+        }
+      } catch (e) {}
+
+      try {
+        var raw = window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+        if (!raw) return false;
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.token !== 'string' || !parsed.token.trim()) {
+          return false;
+        }
+        if (typeof parsed.savedAt === 'number') {
+          var now = Date.now();
+          if (parsed.savedAt > now) return false;
+          if (now - parsed.savedAt < TOKEN_MAX_AGE_MS) return true;
+          for (var i = 0; i < window.sessionStorage.length; i++) {
+            var key = window.sessionStorage.key(i);
+            if (key && (key.indexOf('cakto-upsell-pending-payment:') === 0 || key.indexOf('cakto-upsell-uncertain-charge:') === 0)) {
+              return true;
+            }
+          }
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildCheckoutUrl(withTokenMissingFallback) {
+      var dest = new URL(CHECKOUT_FALLBACK_URL);
+      var initParams = new URLSearchParams(initialSearch);
+      initParams.forEach(function (value, key) {
+        dest.searchParams.append(key, value);
+      });
+      var curParams = new URLSearchParams(window.location.search);
+      curParams.forEach(function (value, key) {
+        if (!initParams.has(key)) {
+          dest.searchParams.append(key, value);
+        }
+      });
+      if (withTokenMissingFallback) {
+        dest.searchParams.set('upsell_fallback', 'token_missing');
+      }
+      return dest.toString();
+    }
+
+    function isFromElement(event, tagName) {
+      var el = document.querySelector(tagName);
+      if (!el) return false;
+      if (event.target === el) return true;
+      if (typeof event.composedPath === 'function') {
+        return event.composedPath().indexOf(el) !== -1;
+      }
+      return el.contains(event.target);
+    }
+
+    document.addEventListener('click', function (event) {
+      if (isFromElement(event, 'cakto-upsell-accept')) {
+        var hasToken = hasValidUpsellToken();
+        if (!hasToken) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          window.location.href = buildCheckoutUrl(true);
+          return;
+        }
+        if (!window.customElements || !window.customElements.get('cakto-upsell-accept')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          window.location.href = buildCheckoutUrl(false);
+        }
+        return;
+      }
+
+      if (isFromElement(event, 'cakto-upsell-reject')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.location.href = REJECT_URL;
+      }
+    }, true);
+  })();
+  </script>
+</div>
 
 <small>Seu acesso ao Dossiê está garantido mesmo se você recusar a oferta.</small>
 </main></body></html>
